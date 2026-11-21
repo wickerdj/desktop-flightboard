@@ -71,3 +71,9 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Wrap poller-driven UI updates in fyne.Do
 - [x] Wrap status/board updates in fyne.Do
 - [ ] Verify no threading warnings at runtime (requires run)
+
+## Phase 9 — UI sizing, Fyne docs, remote dev
+- [x] Fix table row height and column widths
+- [x] Add docs/FYNE.md
+- [x] Add docs/UI-SPEC.md
+- [x] Add docs/REMOTE-DEV.md

@@ -62,6 +62,13 @@ func NewBoard(w fyne.Window) *Board {
 		}
 	}
 	b.Table = t
+	// Default sizing so labels are not clipped.
+	b.Table.SetRowHeight(-1, 24)
+	b.Table.SetColumnWidth(0, 100) // callsign
+	b.Table.SetColumnWidth(1, 90)  // altitude
+	b.Table.SetColumnWidth(2, 80)  // speed
+	b.Table.SetColumnWidth(3, 80)  // heading
+	b.Table.SetColumnWidth(4, 100) // category
 	return b
 }
 

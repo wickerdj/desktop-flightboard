@@ -55,3 +55,9 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Wrap all UI mutations in fyne.Do/fyne.DoAndWait
 - [x] Migrate poller/UI updates to fyne.Do
 - [ ] Verify no threading warnings at runtime (requires run)
+
+### Phase 9 — UI sizing, Fyne docs, remote dev
+- [x] Fix table row height and column widths
+- [x] Add docs/FYNE.md (Fyne reference)
+- [x] Add docs/UI-SPEC.md (UI specification)
+- [x] Add docs/REMOTE-DEV.md (VS Code remote setup)
