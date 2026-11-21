@@ -20,3 +20,6 @@
 # Secrets
 .env
 *.secret
+
+# Build artifacts
+*.tar.xz
