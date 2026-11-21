@@ -14,11 +14,12 @@ To edit and run this repo from a VS Code instance on another computer:
    ```bash
    curl -fsSL https://code-server.dev/install.sh | sh
    ```
-2. Run it from the project directory:
+2. Run it from the project directory (override the default localhost bind):
    ```bash
    cd /home/wick/Projects/desktop-flightboard
    code-server --bind-addr 0.0.0.0:8080
    ```
+   Note: `~/.config/code-server/config.yaml` defaults to `bind-addr: 127.0.0.1:8080`. Either edit that file to `0.0.0.0:8080` or always pass `--bind-addr`.
 3. Open `http://<this-machine-ip>:8080` from the other computer's browser and enter the password shown in the terminal.
 
 ## Firewall (ufw)
