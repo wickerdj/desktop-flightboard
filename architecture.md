@@ -57,6 +57,52 @@ internal/
 - Toolchain: Go 1.27; lint via `go vet` only.
 - Testing: unit tests + TDD; run after each change; integration deferred to v2.
 
+## C4 diagrams (Mermaid)
+
+### System context
+```mermaid
+C4Context
+    title System Context - Desktop-Flightboard
+    Person(user, "User", "Views live flight board")
+    System(flightboard, "Desktop-Flightboard", "Desktop app showing live flights")
+    System_Ext(opensky, "OpenSky Network", "ADS-B flight data API")
+    System_Ext(future, "Other flight APIs", "Future providers")
+    Rel(user, flightboard, "Uses")
+    Rel(flightboard, opensky, "Fetches state vectors")
+    Rel(flightboard, future, "Fetches (planned)")
+```
+
+### Container
+```mermaid
+C4Container
+    title Container - Desktop-Flightboard
+    Person(user, "User")
+    Container(app, "Desktop App", "Go + Fyne", "UI, polling, caching")
+    ContainerDb(cache, "In-memory cache", "Go map+TTL", "Latest state vectors")
+    System_Ext(opensky, "OpenSky Network", "REST API")
+    Rel(user, app, "Uses")
+    Rel(app, cache, "Reads/writes")
+    Rel(app, opensky, "HTTPS REST")
+```
+
+### Component
+```mermaid
+C4Component
+    title Component - Desktop-Flightboard
+    Container_Boundary(app, "Desktop App") {
+        Component(ui, "UI", "Fyne", "Board, detail, settings, status")
+        Component(poller, "Poller", "Go", "Scheduled refresh")
+        Component(prov, "FlightProvider", "Go interface", "OpenSky + future")
+        Component(cache, "Cache", "Go", "TTL store")
+        Component(cfg, "Config", "Go", "Settings + env secrets")
+    }
+    Rel(ui, cache, "Reads")
+    Rel(poller, prov, "Calls")
+    Rel(poller, cache, "Writes")
+    Rel(ui, cfg, "Reads")
+    Rel(prov, cfg, "Reads secrets")
+```
+
 ## Build/package
 - `go build ./...`, `go test ./...`, `go vet ./...`
 - `fyne package -os <os>` for distributables; cross-build via `fyne-cross`.
