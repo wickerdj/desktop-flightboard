@@ -21,6 +21,16 @@ To edit and run this repo from a VS Code instance on another computer:
    ```
 3. Open `http://<this-machine-ip>:8080` from the other computer's browser and enter the password shown in the terminal.
 
+## Firewall (ufw)
+If the remote connection times out, ufw may be blocking the port. On this machine run:
+
+```bash
+sudo ufw allow 22/tcp
+sudo ufw allow 8080/tcp
+sudo ufw reload
+sudo ufw status
+```
+
 ## Notes
 - Fyne builds require the system deps in docs/FYNE-SETUP.md installed on this machine.
 - The app needs a display; use `xvfb-run` for headless runs.
