@@ -9,7 +9,8 @@ sudo apt-get update
 sudo apt-get install -y \
   pkg-config \
   libwayland-dev libx11-dev libxrandr-dev libxinerama-dev \
-  libxcursor-dev libxi-dev libgl1-mesa-dev libxkbcommon-dev
+  libxcursor-dev libxi-dev libgl1-mesa-dev libxkbcommon-dev \
+  libxxf86vm-dev
 ```
 
 ## Verify
