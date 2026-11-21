@@ -17,11 +17,13 @@ const (
 
 // Settings holds user-configurable (non-secret) configuration.
 type Settings struct {
-	CenterLat           float64       `json:"center_lat"`
-	CenterLon           float64       `json:"center_lon"`
-	RadiusMiles         int           `json:"radius_miles"`
-	PollInterval        time.Duration `json:"poll_interval_ns"`
-	RefreshButtonVisible bool         `json:"refresh_button_visible"`
+	CenterLat            float64       `json:"center_lat"`
+	CenterLon            float64       `json:"center_lon"`
+	RadiusMiles          int           `json:"radius_miles"`
+	PollInterval         time.Duration `json:"poll_interval_ns"`
+	RefreshButtonVisible bool          `json:"refresh_button_visible"`
+	LogLevel             string        `json:"log_level"`
+	LogFilePath          string        `json:"log_file_path"`
 }
 
 // Default returns sensible defaults (St. Louis, 10 mi, 10 min).
@@ -32,6 +34,8 @@ func Default() Settings {
 		RadiusMiles:          10,
 		PollInterval:         10 * time.Minute,
 		RefreshButtonVisible: true,
+		LogLevel:             "info",
+		LogFilePath:          "desktop-flightboard.log",
 	}
 }
 
@@ -67,6 +71,11 @@ func (s Settings) Validate() error {
 	}
 	if s.PollInterval < 10*time.Second {
 		return fmt.Errorf("poll interval must be >= 10s")
+	}
+	switch s.LogLevel {
+	case "debug", "info", "warn", "error":
+	default:
+		return fmt.Errorf("invalid log level: %s", s.LogLevel)
 	}
 	return nil
 }
