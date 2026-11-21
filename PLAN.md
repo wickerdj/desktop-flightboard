@@ -44,3 +44,9 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [ ] End-to-end manual smoke test
 - [ ] `fyne package` builds per OS
 - [x] Update LEARNING.md (design patterns, build, deploy)
+
+### Phase 7 — Logging
+- [ ] Create log file (rotating, user-configurable path)
+- [ ] Standard log levels (debug, info, warn, error)
+- [ ] Configurable log level (UI + JSON settings)
+- [ ] Wire logger into app, providers, poller

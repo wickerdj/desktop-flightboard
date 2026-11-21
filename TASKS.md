@@ -56,3 +56,12 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [ ] Manual smoke test (anonymous mode)
 - [x] `fyne package` for linux (desktop-flightboard.tar.xz)
 - [x] Complete LEARNING.md
+
+## Phase 7 — Logging
+- [ ] Test: logger writes to file at configured level
+- [ ] Implement log file creation (path from config)
+- [ ] Implement standard levels (debug/info/warn/error)
+- [ ] Config: log level + log file path fields
+- [ ] Validation for log level
+- [ ] UI: log level selector in settings
+- [ ] Wire logger into app, providers, poller
