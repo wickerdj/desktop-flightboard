@@ -40,6 +40,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Manual refresh button (configurable visibility)
 
 ### Phase 6 — Integration & packaging
+- [x] Wire main.go (config, provider, cache, poller, UI)
 - [ ] End-to-end manual smoke test
 - [ ] `fyne package` builds per OS
-- [ ] Update LEARNING.md (design patterns, build, deploy)
+- [x] Update LEARNING.md (design patterns, build, deploy)

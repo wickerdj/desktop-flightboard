@@ -50,6 +50,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Implement refresh button with config visibility
 
 ## Phase 6 — Integration & packaging
+- [x] Wire main.go (config, provider, cache, poller, UI)
 - [ ] Manual smoke test (anonymous mode)
 - [ ] `fyne package` for linux/windows/darwin
-- [ ] Complete LEARNING.md
+- [x] Complete LEARNING.md

@@ -1,28 +1,88 @@
 package ui
 
 import (
+	"fmt"
+
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
+
+	"github.com/wick/desktop-flightboard/internal/domain"
 )
 
 // Board displays live flights in a table.
 type Board struct {
-	Window fyne.Window
-	Table  *widget.Table
+	Window  fyne.Window
+	Table   *widget.Table
+	flights []domain.Flight
 }
 
 // NewBoard creates a board bound to the given window.
 func NewBoard(w fyne.Window) *Board {
+	b := &Board{Window: w}
 	t := widget.NewTable(
-		func() (int, int) { return 0, 5 },
+		func() (int, int) { return len(b.flights), 5 },
 		func() fyne.CanvasObject { return widget.NewLabel("") },
-		func(id widget.TableCellID, o fyne.CanvasObject) {},
+		func(id widget.TableCellID, o fyne.CanvasObject) {
+			lbl := o.(*widget.Label)
+			if id.Row >= len(b.flights) {
+				lbl.SetText("")
+				return
+			}
+			f := b.flights[id.Row]
+			switch id.Col {
+			case 0:
+				lbl.SetText(f.Callsign)
+			case 1:
+				if f.BaroAltitude != nil {
+					lbl.SetText(fmt.Sprintf("%.0f", *f.BaroAltitude))
+				} else {
+					lbl.SetText("n/a")
+				}
+			case 2:
+				if f.Velocity != nil {
+					lbl.SetText(fmt.Sprintf("%.0f", *f.Velocity))
+				} else {
+					lbl.SetText("n/a")
+				}
+			case 3:
+				if f.TrueTrack != nil {
+					lbl.SetText(fmt.Sprintf("%.0f", *f.TrueTrack))
+				} else {
+					lbl.SetText("n/a")
+				}
+			case 4:
+				lbl.SetText(categoryName(f.Category))
+			}
+		},
 	)
-	return &Board{Window: w, Table: t}
+	t.OnSelected = func(id widget.TableCellID) {
+		if id.Row < len(b.flights) {
+			ShowDetail(w, b.flights[id.Row])
+		}
+	}
+	b.Table = t
+	return b
+}
+
+// SetFlights updates the displayed flights.
+func (b *Board) SetFlights(flights []domain.Flight) {
+	b.flights = flights
+	b.Table.Refresh()
 }
 
 // Container returns the board's root container.
 func (b *Board) Container() fyne.CanvasObject {
 	return container.NewBorder(nil, nil, nil, nil, b.Table)
+}
+
+func categoryName(c int) string {
+	names := map[int]string{
+		2: "Light", 3: "Small", 4: "Large", 5: "HighVortex", 6: "Heavy",
+		7: "HighPerf", 8: "Rotorcraft", 9: "Glider", 14: "UAV",
+	}
+	if n, ok := names[c]; ok {
+		return n
+	}
+	return "Unknown"
 }
