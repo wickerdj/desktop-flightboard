@@ -67,7 +67,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [ ] Wire logger into app, providers, poller
 
 ## Phase 8 — Fyne threading model
-- [ ] Audit UI mutation call sites
-- [ ] Wrap poller-driven UI updates in fyne.Do
-- [ ] Wrap status/board updates in fyne.DoAndWait where needed
-- [ ] Verify no threading warnings at runtime
+- [x] Audit UI mutation call sites
+- [x] Wrap poller-driven UI updates in fyne.Do
+- [x] Wrap status/board updates in fyne.Do
+- [ ] Verify no threading warnings at runtime (requires run)
