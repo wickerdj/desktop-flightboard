@@ -43,3 +43,30 @@ func TestClientStatesParsesResponse(t *testing.T) {
 	}
 	_ = domain.Flight{}
 }
+
+func TestClientStatesHandlesMissingExtendedFields(t *testing.T) {
+	// OpenSky returns 17 fields unless extended=1 is requested.
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		resp := map[string]any{
+			"time": 1700000000,
+			"states": [][]any{
+				{"abc123", "UAL123  ", "United States", 1700000000, 1700000000, -90.5, 38.6, 10000.0, false, 250.0, 90.0, 5.0, nil, 10100.0, "1234", false, 0},
+			},
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(resp)
+	}))
+	defer srv.Close()
+
+	c := NewClient(srv.URL, NewTokenManager("", "", ""))
+	flights, err := c.States(context.Background(), 38.6, -90.5, 10)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(flights) != 1 {
+		t.Fatalf("expected 1 flight, got %d", len(flights))
+	}
+	if flights[0].Category != 0 {
+		t.Fatalf("expected category 0, got %d", flights[0].Category)
+	}
+}

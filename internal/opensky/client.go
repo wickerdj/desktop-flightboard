@@ -113,47 +113,81 @@ func mapState(s []any) (domain.Flight, bool) {
 		return domain.Flight{}, false
 	}
 	f := domain.Flight{}
-	if v, ok := s[0].(string); ok {
-		f.ICAO24 = v
+	get := func(i int) (any, bool) {
+		if i >= len(s) {
+			return nil, false
+		}
+		return s[i], true
 	}
-	if v, ok := s[1].(string); ok {
-		f.Callsign = trimSpace(v)
+	if v, ok := get(0); ok {
+		if sv, ok := v.(string); ok {
+			f.ICAO24 = sv
+		}
 	}
-	if v, ok := s[2].(string); ok {
-		f.OriginCountry = v
+	if v, ok := get(1); ok {
+		if sv, ok := v.(string); ok {
+			f.Callsign = trimSpace(sv)
+		}
 	}
-	if v, ok := s[3].(float64); ok {
-		f.LastPosition = int64(v)
+	if v, ok := get(2); ok {
+		if sv, ok := v.(string); ok {
+			f.OriginCountry = sv
+		}
 	}
-	if v, ok := s[4].(float64); ok {
-		f.LastContact = int64(v)
+	if v, ok := get(3); ok {
+		if fv, ok := v.(float64); ok {
+			f.LastPosition = int64(fv)
+		}
 	}
-	if v, ok := s[5].(float64); ok {
-		f.Longitude = &v
+	if v, ok := get(4); ok {
+		if fv, ok := v.(float64); ok {
+			f.LastContact = int64(fv)
+		}
 	}
-	if v, ok := s[6].(float64); ok {
-		f.Latitude = &v
+	if v, ok := get(5); ok {
+		if fv, ok := v.(float64); ok {
+			f.Longitude = &fv
+		}
 	}
-	if v, ok := s[7].(float64); ok {
-		f.BaroAltitude = &v
+	if v, ok := get(6); ok {
+		if fv, ok := v.(float64); ok {
+			f.Latitude = &fv
+		}
 	}
-	if v, ok := s[8].(bool); ok {
-		f.OnGround = v
+	if v, ok := get(7); ok {
+		if fv, ok := v.(float64); ok {
+			f.BaroAltitude = &fv
+		}
 	}
-	if v, ok := s[9].(float64); ok {
-		f.Velocity = &v
+	if v, ok := get(8); ok {
+		if bv, ok := v.(bool); ok {
+			f.OnGround = bv
+		}
 	}
-	if v, ok := s[10].(float64); ok {
-		f.TrueTrack = &v
+	if v, ok := get(9); ok {
+		if fv, ok := v.(float64); ok {
+			f.Velocity = &fv
+		}
 	}
-	if v, ok := s[11].(float64); ok {
-		f.VerticalRate = &v
+	if v, ok := get(10); ok {
+		if fv, ok := v.(float64); ok {
+			f.TrueTrack = &fv
+		}
 	}
-	if v, ok := s[14].(string); ok {
-		f.Squawk = v
+	if v, ok := get(11); ok {
+		if fv, ok := v.(float64); ok {
+			f.VerticalRate = &fv
+		}
 	}
-	if v, ok := s[17].(float64); ok {
-		f.Category = int(v)
+	if v, ok := get(14); ok {
+		if sv, ok := v.(string); ok {
+			f.Squawk = sv
+		}
+	}
+	if v, ok := get(17); ok {
+		if fv, ok := v.(float64); ok {
+			f.Category = int(fv)
+		}
 	}
 	return f, true
 }
