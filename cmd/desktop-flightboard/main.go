@@ -41,14 +41,16 @@ func main() {
 	refreshFn := func() {
 		flights, err := client.States(context.Background(), cfg.CenterLat, cfg.CenterLon, float64(cfg.RadiusMiles))
 		if err != nil {
-			status.SetStatus("Error: " + err.Error())
+			fyne.Do(func() { status.SetStatus("Error: " + err.Error()) })
 			return
 		}
 		for _, f := range flights {
 			store.Put(f)
 		}
-		board.SetFlights(store.List())
-		status.SetStatus(fmt.Sprintf("Updated %s: %d flights", time.Now().Format("15:04:05"), len(flights)))
+		fyne.Do(func() {
+			board.SetFlights(store.List())
+			status.SetStatus(fmt.Sprintf("Updated %s: %d flights", time.Now().Format("15:04:05"), len(flights)))
+		})
 	}
 	refresh.Button.OnTapped = refreshFn
 
