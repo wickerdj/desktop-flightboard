@@ -20,10 +20,12 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Implement token manager (anon + auth)
 - [x] Test: state vector mapping (nullable fields)
 - [x] Implement DTO + mapper
-- [ ] Test: bounding box from center+radius
-- [ ] Implement region conversion
-- [ ] Test: HTTP client context timeout
-- [ ] Implement client with retry/backoff
+- [x] Test: bounding box from center+radius
+- [x] Implement region conversion
+- [x] Test: HTTP client context timeout
+- [x] Implement client with retry/backoff
+- [x] Test: short state vector (no extended fields) does not panic
+- [x] Fix: guard mapState against out-of-range indices
 
 ## Phase 3 — Cache & poller
 - [x] Test: cache put/get/list with TTL
