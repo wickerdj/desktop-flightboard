@@ -6,13 +6,20 @@ To edit and run this repo from a VS Code instance on another computer:
 1. Ensure SSH server running on this machine: `sudo apt-get install openssh-server && sudo systemctl enable --now ssh`.
 2. From the other computer, in VS Code install the "Remote - SSH" extension.
 3. Connect to `user@<this-machine-ip>`.
-4. Open folder `/home/wick/Projects/desktop-flightboard`.
-5. Use the integrated terminal to run `go build ./...`, `go test ./...`.
+4. Open folder `/home/wick/Projects/desktop-flightboard` (File → Open Folder). Do not run commands from the parent directory.
+5. Use the integrated terminal to run `go build ./...` and `go test ./...` from the project root.
 
 ## Option 2 — VS Code Server (code-server)
-1. Install code-server on this machine.
-2. Run `code-server --bind-addr 0.0.0.0:8080`.
-3. Open the URL from the other computer's browser.
+1. Install code-server on this machine:
+   ```bash
+   curl -fsSL https://code-server.dev/install.sh | sh
+   ```
+2. Run it from the project directory:
+   ```bash
+   cd /home/wick/Projects/desktop-flightboard
+   code-server --bind-addr 0.0.0.0:8080
+   ```
+3. Open `http://<this-machine-ip>:8080` from the other computer's browser and enter the password shown in the terminal.
 
 ## Notes
 - Fyne builds require the system deps in docs/FYNE-SETUP.md installed on this machine.
