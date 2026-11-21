@@ -131,3 +131,31 @@ fyne.Do(func() { label.SetText("updated") })
 ## Testing notes
 - `test.NewApp()` provides a headless app; avoid `app.NewWithID` in tests (file watchers can hang).
 - Use `test.Tap(button)` to simulate clicks.
+
+## Headless mode and visual inspection
+
+### Running without a display (headless)
+- Use `xvfb-run` to provide a virtual display:
+  ```bash
+  sudo apt-get install -y xvfb
+  xvfb-run -a ./desktop-flightboard
+  ```
+- Or set `DISPLAY=:99` with a running Xvfb instance.
+
+### Capturing screenshots
+- Fyne test driver can render to an image:
+  ```go
+  import "fyne.io/fyne/v2/test"
+  img := test.Screenshot(w.Canvas())
+  // save img to PNG via image/png
+  ```
+- Use `fyne.io/fyne/v2/test` `Screenshot` to capture widget/canvas state in tests.
+
+### Inspecting layout
+- Set `FYNE_DEBUG=1`? Not standard; instead log widget min sizes and use `canvas.Refresh`.
+- Use `w.Canvas().SetScale(...)` and `fyne.CurrentApp().Settings().SetTheme(theme.DarkTheme())` to test themes.
+
+### Common pitfalls
+- Calling widget mutations from goroutines without `fyne.Do` → threading warnings.
+- Forgetting `app.Quit()` in tests with real apps → hangs.
+- Table cells need explicit `SetColumnWidth`/`SetRowHeight` to avoid clipping.
