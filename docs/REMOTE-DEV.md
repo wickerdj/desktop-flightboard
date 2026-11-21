@@ -32,6 +32,14 @@ sudo ufw reload
 sudo ufw status
 ```
 
+## Running the Fyne app remotely
+Fyne is a desktop toolkit: launching the app opens a window on this machine's display, not in the browser. When running via VS Code Remote/SSH or code-server, there is no display, so the window will not appear.
+
+Options to see the UI:
+- X11 forwarding: connect with `ssh -X user@host` and run the app; windows forward to your local X server.
+- VNC: run a VNC server on this machine and connect with a VNC client.
+- Headless smoke test only: `xvfb-run -a ./desktop-flightboard` (no visible window, but exercises the app).
+
 ## Notes
 - Fyne builds require the system deps in docs/FYNE-SETUP.md installed on this machine.
 - The app needs a display; use `xvfb-run` for headless runs.
