@@ -6,34 +6,34 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 ## Phases
 
 ### Phase 0 — Scaffolding
-- [ ] `go mod init` with module path and Go 1.27
-- [ ] Create directory layout per architecture.md
-- [ ] Add `.gitignore`, basic README
-- [ ] Verify `go build ./...` and `go vet ./...` pass on empty scaffold
+- [x] `go mod init` with module path and Go 1.27
+- [x] Create directory layout per architecture.md
+- [x] Add `.gitignore`, basic README
+- [ ] Verify `go build ./...` and `go vet ./...` pass on empty scaffold (blocked: missing Fyne system deps in this env)
 
 ### Phase 1 — Domain & providers
-- [ ] Define `domain.Flight` and related types
-- [ ] Define `providers.FlightProvider` interface
-- [ ] Unit tests for domain mapping (failing first)
+- [x] Define `domain.Flight` and related types
+- [x] Define `providers.FlightProvider` interface
+- [x] Unit tests for domain mapping (failing first)
 
 ### Phase 2 — OpenSky client
-- [ ] OAuth2 token manager (anonymous + auth modes)
-- [ ] HTTP client with context + timeout
-- [ ] State vector DTO + mapper to domain
-- [ ] Unit tests with mock HTTP (failing first)
+- [x] OAuth2 token manager (anonymous + auth modes)
+- [x] HTTP client with context + timeout
+- [x] State vector DTO + mapper to domain
+- [x] Unit tests with mock HTTP (failing first)
 
 ### Phase 3 — Cache & poller
-- [ ] In-memory TTL cache
-- [ ] Poller with configurable interval, graceful shutdown, backoff on 429
-- [ ] Unit tests (failing first)
+- [x] In-memory TTL cache
+- [x] Poller with configurable interval, graceful shutdown, backoff on 429
+- [x] Unit tests (failing first)
 
 ### Phase 4 — Config & settings
-- [ ] JSON config load/save + env secrets
-- [ ] Validation
-- [ ] Unit tests (failing first)
+- [x] JSON config load/save + env secrets
+- [x] Validation
+- [x] Unit tests (failing first)
 
 ### Phase 5 — UI (Fyne)
-- [ ] App bootstrap, window, table view with columns
+- [x] App bootstrap, window, table view with columns (partial)
 - [ ] Row click → detail view (resolve ADR 0009)
 - [ ] Settings UI
 - [ ] Status bar + cached-data-on-error indicator
