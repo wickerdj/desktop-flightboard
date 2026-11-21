@@ -52,5 +52,5 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 ## Phase 6 — Integration & packaging
 - [x] Wire main.go (config, provider, cache, poller, UI)
 - [ ] Manual smoke test (anonymous mode)
-- [ ] `fyne package` for linux/windows/darwin
+- [x] `fyne package` for linux (desktop-flightboard.tar.xz)
 - [x] Complete LEARNING.md
