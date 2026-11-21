@@ -50,3 +50,8 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [ ] Standard log levels (debug, info, warn, error)
 - [ ] Configurable log level (UI + JSON settings)
 - [ ] Wire logger into app, providers, poller
+
+### Phase 8 — Fyne threading model
+- [ ] Wrap all UI mutations in fyne.Do/fyne.DoAndWait
+- [ ] Migrate poller/UI updates to fyne.Do
+- [ ] Verify no threading warnings at runtime
