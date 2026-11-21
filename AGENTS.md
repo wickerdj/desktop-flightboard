@@ -34,7 +34,7 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 - Non-commercial use only; cite OpenSky paper in publications. AWS/hyperscaler IPs may be blocked. Do not register multiple accounts.
 
 ## Branch / PR workflow
-- One branch per task (name: `task/<short-slug>`), created from main.
+- One branch per task (name: `p<phase>-<short-slug>`, e.g. `p0-scaffolding`), created from main.
 - Work and commit on that branch; open a PR for review when the task is done.
 - TDD: failing test first, then code, then refactor; run `go test ./...` after each change.
 
