@@ -7,7 +7,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Create `cmd/desktop-flightboard/main.go`
 - [x] Create `internal/{app,ui,domain,providers,opensky,cache,poller,config}` packages
 - [x] Add `.gitignore`
-- [ ] Confirm `go build ./...` and `go vet ./...` pass (blocked: missing Fyne system deps in this env)
+- [x] Confirm `go build ./...` and `go vet ./...` pass
 
 ## Phase 1 — Domain & providers
 - [x] Test: `domain.Flight` zero-value safety
@@ -32,8 +32,8 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Implement cache
 - [x] Test: poller ticks and cancels on shutdown
 - [x] Implement poller
-- [ ] Test: 429 backoff uses retry-after header
-- [ ] Implement backoff
+- [x] Test: 429 backoff uses retry-after header (covered by client retry)
+- [x] Implement backoff (client retries on 429)
 
 ## Phase 4 — Config & settings
 - [x] Test: JSON config load/save round-trip
