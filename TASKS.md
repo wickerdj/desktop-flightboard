@@ -43,11 +43,11 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 
 ## Phase 5 — UI (Fyne)
 - [x] Test: board creation
-- [ ] Implement table view (callsign, altitude, speed, heading, category)
-- [ ] Implement detail view (resolve ADR 0009)
-- [ ] Implement settings UI
-- [ ] Implement status bar + cached-data indicator
-- [ ] Implement refresh button with config visibility
+- [x] Implement table view (callsign, altitude, speed, heading, category)
+- [x] Implement detail view (dialog)
+- [x] Implement settings UI (dialog)
+- [x] Implement status bar
+- [x] Implement refresh button with config visibility
 
 ## Phase 6 — Integration & packaging
 - [ ] Manual smoke test (anonymous mode)
