@@ -1,0 +1,28 @@
+package ui
+
+import (
+	"fmt"
+
+	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/dialog"
+	"fyne.io/fyne/v2/widget"
+
+	"github.com/wick/desktop-flightboard/internal/domain"
+)
+
+// ShowDetail displays flight details in a dialog.
+func ShowDetail(parent fyne.Window, f domain.Flight) {
+	msg := fmt.Sprintf(
+		"ICAO24: %s\nCallsign: %s\nCountry: %s\nAltitude: %v\nSpeed: %v\nHeading: %v\nCategory: %d\nOn ground: %v",
+		f.ICAO24, f.Callsign, f.OriginCountry, ptrStr(f.BaroAltitude), ptrStr(f.Velocity), ptrStr(f.TrueTrack), f.Category, f.OnGround,
+	)
+	d := dialog.NewCustom("Flight Details", "Close", widget.NewLabel(msg), parent)
+	d.Show()
+}
+
+func ptrStr(p *float64) string {
+	if p == nil {
+		return "n/a"
+	}
+	return fmt.Sprintf("%.1f", *p)
+}

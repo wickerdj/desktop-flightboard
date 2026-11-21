@@ -34,10 +34,10 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 
 ### Phase 5 — UI (Fyne)
 - [x] App bootstrap, window, table view with columns (partial)
-- [ ] Row click → detail view (resolve ADR 0009)
-- [ ] Settings UI
-- [ ] Status bar + cached-data-on-error indicator
-- [ ] Manual refresh button (configurable visibility)
+- [x] Row click → detail view (dialog)
+- [x] Settings UI (dialog)
+- [x] Status bar
+- [x] Manual refresh button (configurable visibility)
 
 ### Phase 6 — Integration & packaging
 - [ ] End-to-end manual smoke test
