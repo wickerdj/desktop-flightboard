@@ -33,6 +33,11 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 - `/tracks` experimental, ≤30 days history; `time=0` for live track.
 - Non-commercial use only; cite OpenSky paper in publications. AWS/hyperscaler IPs may be blocked. Do not register multiple accounts.
 
+## Branch / PR workflow
+- One branch per task (name: `task/<short-slug>`), created from main.
+- Work and commit on that branch; open a PR for review when the task is done.
+- TDD: failing test first, then code, then refactor; run `go test ./...` after each change.
+
 ## Conventions / gotchas
 - Fyne first build on Windows can take ~10 min (CGO/OpenGL). Subsequent builds fast.
 - Fyne renders natively (OpenGL) — no HTML. All UI is Go code via `fyne.io/fyne/v2/widget`.
