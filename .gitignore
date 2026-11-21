@@ -3,7 +3,7 @@
 *.dll
 *.so
 *.dylib
-desktop-flightboard
+/desktop-flightboard
 
 # Build artifacts
 /build
