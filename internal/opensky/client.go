@@ -4,11 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"math"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/wick/desktop-flightboard/internal/domain"
 )
@@ -39,18 +39,12 @@ type statesResponse struct {
 
 // States fetches state vectors for a radius around lat/lon.
 func (c *Client) States(ctx context.Context, lat, lon, radiusMiles float64) ([]domain.Flight, error) {
-	// convert miles to degrees
-	degLat := radiusMiles / 69.0
-	degLon := radiusMiles / (69.0 * cosDeg(lat))
-	if degLon < 0 {
-		degLon = -degLon
-	}
-
+	minLat, maxLat, minLon, maxLon := BoundingBox(lat, lon, radiusMiles)
 	params := url.Values{}
-	params.Set("lamin", fmtFloat(lat-degLat))
-	params.Set("lomin", fmtFloat(lon-degLon))
-	params.Set("lamax", fmtFloat(lat+degLat))
-	params.Set("lomax", fmtFloat(lon+degLon))
+	params.Set("lamin", fmtFloat(minLat))
+	params.Set("lomin", fmtFloat(minLon))
+	params.Set("lamax", fmtFloat(maxLat))
+	params.Set("lomax", fmtFloat(maxLon))
 
 	u := c.baseURL + "/states/all?" + params.Encode()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
@@ -73,6 +67,26 @@ func (c *Client) States(ctx context.Context, lat, lon, radiusMiles float64) ([]d
 		return nil, err
 	}
 	defer resp.Body.Close()
+
+	if resp.StatusCode == http.StatusTooManyRequests {
+		retry := resp.Header.Get("X-Rate-Limit-Retry-After-Seconds")
+		secs, _ := strconv.Atoi(retry)
+		if secs <= 0 {
+			secs = 10
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(time.Duration(secs) * time.Second):
+		}
+		// retry once
+		resp2, err := c.http.Do(req)
+		if err != nil {
+			return nil, err
+		}
+		defer resp2.Body.Close()
+		resp = resp2
+	}
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("opensky states: %s", resp.Status)
@@ -146,10 +160,6 @@ func mapState(s []any) (domain.Flight, bool) {
 
 func trimSpace(s string) string {
 	return strings.TrimSpace(s)
-}
-
-func cosDeg(deg float64) float64 {
-	return math.Cos(deg * math.Pi / 180.0)
 }
 
 func fmtFloat(f float64) string {
