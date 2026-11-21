@@ -9,7 +9,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] `go mod init` with module path and Go 1.27
 - [x] Create directory layout per architecture.md
 - [x] Add `.gitignore`, basic README
-- [ ] Verify `go build ./...` and `go vet ./...` pass on empty scaffold (blocked: missing Fyne system deps in this env)
+- [x] Verify `go build ./...` and `go vet ./...` pass
 
 ### Phase 1 — Domain & providers
 - [x] Define `domain.Flight` and related types
@@ -42,7 +42,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 ### Phase 6 — Integration & packaging
 - [x] Wire main.go (config, provider, cache, poller, UI)
 - [ ] End-to-end manual smoke test
-- [ ] `fyne package` builds per OS
+- [x] `fyne package` builds for Linux
 - [x] Update LEARNING.md (design patterns, build, deploy)
 
 ### Phase 7 — Logging
@@ -52,6 +52,6 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [ ] Wire logger into app, providers, poller
 
 ### Phase 8 — Fyne threading model
-- [ ] Wrap all UI mutations in fyne.Do/fyne.DoAndWait
-- [ ] Migrate poller/UI updates to fyne.Do
-- [ ] Verify no threading warnings at runtime
+- [x] Wrap all UI mutations in fyne.Do/fyne.DoAndWait
+- [x] Migrate poller/UI updates to fyne.Do
+- [ ] Verify no threading warnings at runtime (requires run)

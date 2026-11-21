@@ -38,6 +38,11 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 - Work and commit on that branch; open a PR for review when the task is done.
 - TDD: failing test first, then code, then refactor; run `go test ./...` after each change.
 
+## Documentation discipline (mandatory)
+- PLAN.md and TASKS.md are part of "done". Update checkboxes in BOTH files whenever a task or phase item is completed, in the same commit as the code change.
+- Never claim a task is complete unless the corresponding checkbox is checked in both files.
+- When adding a new phase, add entries to both PLAN.md and TASKS.md before implementation.
+
 ## Conventions / gotchas
 - Fyne first build on Windows can take ~10 min (CGO/OpenGL). Subsequent builds fast.
 - Fyne renders natively (OpenGL) — no HTML. All UI is Go code via `fyne.io/fyne/v2/widget`.
