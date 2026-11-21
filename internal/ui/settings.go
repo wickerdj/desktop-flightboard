@@ -21,12 +21,18 @@ func ShowSettings(parent fyne.Window, s config.Settings, onSave func(config.Sett
 	radiusEntry.SetText(strconv.Itoa(s.RadiusMiles))
 	refreshCheck := widget.NewCheck("Show refresh button", nil)
 	refreshCheck.SetChecked(s.RefreshButtonVisible)
+	logLevelSelect := widget.NewSelect([]string{"debug", "info", "warn", "error"}, nil)
+	logLevelSelect.SetSelected(s.LogLevel)
+	if logLevelSelect.Selected == "" {
+		logLevelSelect.SetSelected("info")
+	}
 
 	items := []*widget.FormItem{
 		widget.NewFormItem("Center latitude", latEntry),
 		widget.NewFormItem("Center longitude", lonEntry),
 		widget.NewFormItem("Radius (miles)", radiusEntry),
 		widget.NewFormItem("Refresh button", refreshCheck),
+		widget.NewFormItem("Log level", logLevelSelect),
 	}
 	form := widget.NewForm(items...)
 
@@ -42,6 +48,7 @@ func ShowSettings(parent fyne.Window, s config.Settings, onSave func(config.Sett
 		ns.CenterLon = lon
 		ns.RadiusMiles = r
 		ns.RefreshButtonVisible = refreshCheck.Checked
+		ns.LogLevel = logLevelSelect.Selected
 		onSave(ns)
 	}, parent)
 	d.Show()

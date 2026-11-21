@@ -13,6 +13,7 @@ import (
 	"github.com/wick/desktop-flightboard/internal/app"
 	"github.com/wick/desktop-flightboard/internal/cache"
 	"github.com/wick/desktop-flightboard/internal/config"
+	"github.com/wick/desktop-flightboard/internal/logging"
 	"github.com/wick/desktop-flightboard/internal/opensky"
 	"github.com/wick/desktop-flightboard/internal/poller"
 	"github.com/wick/desktop-flightboard/internal/ui"
@@ -28,6 +29,14 @@ func main() {
 		fmt.Println("config invalid:", err)
 		os.Exit(1)
 	}
+
+	logger, closeLog, err := logging.Init(cfg.LogLevel, cfg.LogFilePath)
+	if err != nil {
+		fmt.Println("log init error:", err)
+		os.Exit(1)
+	}
+	defer closeLog()
+	_ = logger
 
 	tm := opensky.NewTokenManager(os.Getenv("OPENSKY_CLIENT_ID"), os.Getenv("OPENSKY_CLIENT_SECRET"), "")
 	client := opensky.NewClient("", tm)

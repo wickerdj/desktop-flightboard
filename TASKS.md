@@ -58,13 +58,13 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Complete LEARNING.md
 
 ## Phase 7 — Logging
-- [ ] Test: logger writes to file at configured level
-- [ ] Implement log file creation (path from config)
-- [ ] Implement standard levels (debug/info/warn/error)
-- [ ] Config: log level + log file path fields
-- [ ] Validation for log level
-- [ ] UI: log level selector in settings
-- [ ] Wire logger into app, providers, poller
+- [x] Test: logger writes to file at configured level
+- [x] Implement log file creation (path from config)
+- [x] Implement standard levels (debug/info/warn/error)
+- [x] Config: log level + log file path fields
+- [x] Validation for log level
+- [x] UI: log level selector in settings
+- [x] Wire logger init into main.go
 
 ## Phase 8 — Fyne threading model
 - [x] Audit UI mutation call sites

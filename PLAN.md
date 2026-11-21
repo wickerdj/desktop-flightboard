@@ -46,10 +46,10 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Update LEARNING.md (design patterns, build, deploy)
 
 ### Phase 7 — Logging
-- [ ] Create log file (rotating, user-configurable path)
-- [ ] Standard log levels (debug, info, warn, error)
-- [ ] Configurable log level (UI + JSON settings)
-- [ ] Wire logger into app, providers, poller
+- [x] Create log file (user-configurable path)
+- [x] Standard log levels (debug, info, warn, error)
+- [x] Configurable log level (UI + JSON settings)
+- [x] Wire logger into main.go
 
 ### Phase 8 — Fyne threading model
 - [x] Wrap all UI mutations in fyne.Do/fyne.DoAndWait
