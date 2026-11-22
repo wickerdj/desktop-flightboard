@@ -84,6 +84,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Footer layout: left status/count, center countdown, right buttons
 - [x] Test: NewFooter creates container
 - [x] Test: footer refresh visibility
+- [x] Fix: wire footer labels to status/countdown
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
 - [x] Add docs/REMOTE-DEV.md

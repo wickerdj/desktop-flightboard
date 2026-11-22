@@ -23,3 +23,14 @@ func TestFooterRefreshVisibility(t *testing.T) {
 		t.Fatal("expected refresh button hidden")
 	}
 }
+
+func TestFooterLabelsAssignable(t *testing.T) {
+	app := test.NewApp()
+	defer app.Quit()
+	f := NewFooter(true, func() {}, func() {})
+	f.StatusLabel.SetText("status")
+	f.CountdownLabel.SetText("count")
+	if f.StatusLabel.Text != "status" || f.CountdownLabel.Text != "count" {
+		t.Fatal("labels not assignable")
+	}
+}

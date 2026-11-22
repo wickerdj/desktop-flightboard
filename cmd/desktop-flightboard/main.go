@@ -9,7 +9,6 @@ import (
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/widget"
 
 	"github.com/wick/desktop-flightboard/internal/app"
 	"github.com/wick/desktop-flightboard/internal/cache"
@@ -46,8 +45,6 @@ func main() {
 	_, w := app.New()
 	board := ui.NewBoard(w)
 	status := ui.NewStatusBar()
-	refresh := ui.NewRefreshButton(nil, cfg.RefreshButtonVisible)
-	countdownLabel := widget.NewLabel("")
 
 	var nextMu sync.Mutex
 	nextRefresh := time.Now().Add(cfg.PollInterval)
@@ -69,16 +66,20 @@ func main() {
 		nextRefresh = time.Now().Add(cfg.PollInterval)
 		nextMu.Unlock()
 	}
-	refresh.Button.OnTapped = refreshFn
 
-	p := poller.New(cfg.PollInterval, func(ctx context.Context) error {
-		refreshFn()
-		return nil
+	footer := ui.NewFooter(cfg.RefreshButtonVisible, refreshFn, func() {
+		ui.ShowSettings(w, cfg, func(ns config.Settings) {
+			cfg = ns
+			_ = config.Save("config.json", cfg)
+			status.SetStatus("Settings saved")
+		})
 	})
+	// keep status label in sync with footer
+	status.Label = footer.StatusLabel
+	footer.RefreshButton.OnTapped = refreshFn
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	p.Start(ctx)
 
 	// countdown goroutine
 	go func() {
@@ -96,24 +97,17 @@ func main() {
 					rem = 0
 				}
 				fyne.Do(func() {
-					countdownLabel.SetText(fmt.Sprintf("Next refresh in %ds", int(rem.Seconds())))
+					footer.CountdownLabel.SetText(fmt.Sprintf("Next refresh in %ds", int(rem.Seconds())))
 				})
 			}
 		}
 	}()
 
-	// settings action
-	footer := ui.NewFooter(cfg.RefreshButtonVisible, refreshFn, func() {
-		ui.ShowSettings(w, cfg, func(ns config.Settings) {
-			cfg = ns
-			_ = config.Save("config.json", cfg)
-			status.SetStatus("Settings saved")
-		})
+	p := poller.New(cfg.PollInterval, func(ctx context.Context) error {
+		refreshFn()
+		return nil
 	})
-	// wire refresh button already created separately; use footer's refresh button
-	footer.RefreshButton.OnTapped = refreshFn
-	footer.StatusLabel = status.Label
-	footer.CountdownLabel = countdownLabel
+	p.Start(ctx)
 
 	w.SetContent(container.NewBorder(nil, footer.Container, nil, nil, board.Container()))
 	w.Resize(fyne.NewSize(900, 600))
