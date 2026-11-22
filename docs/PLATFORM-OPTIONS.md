@@ -35,7 +35,19 @@ Run the Desktop-Flightboard app on macOS and Linux without owning a Mac.
 - Cutefish Reef: GUI Mac apps on Cutefish only, proprietary.
 - Not viable for development/testing today.
 
-## Recommendation
-- Short term: keep Fyne, use GitHub Actions macos runner for macOS builds (Option A). Add a Linux build script for local dev.
-- If local macOS builds are required: evaluate Gio (Option B) as a pure-Go alternative, since it cross-compiles without cgo.
-- For containers: use Docker + X11 for Linux dev only (Option E).
+## Constraints (user)
+- No Mac available (won't buy one).
+- No GitHub / GitHub Actions.
+- Must stay in Go (no Rust).
+- Need to build macOS binaries from Linux.
+
+## Recommendation (updated)
+Given constraints, Option A (Fyne + macOS CI) and Option D (Tauri) are out.
+
+Best path: switch to a pure-Go UI framework that cross-compiles from Linux:
+- **Gio (gioui.org)**: mature, pure Go, `CGO_ENABLED=0`, cross-compiles to macOS from Linux. Immediate-mode, more boilerplate but stable.
+- **mygo**: newer, native UI + webview, cross-compiles, but very young (v0.7.x) and AI-heavy. Higher risk.
+
+Container option (Option E) is viable for Linux-only dev but does not produce macOS apps.
+
+Decision: evaluate Gio first (mature, pure Go). If its immediate-mode model is too low-level, consider mygo. Fyne stays for current Linux builds until migration.
