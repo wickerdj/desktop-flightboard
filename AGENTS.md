@@ -1,5 +1,20 @@
 # AGENTS.md — Desktop-Flightboard
 
+## Execution protocol (read first — applies to every task)
+Before writing any code:
+1. Add the task to PLAN.md and TASKS.md.
+2. Write a failing test.
+3. Run `go test` and confirm the failure.
+
+Before claiming a task is done, verify ALL of:
+- [ ] Failing test was written first.
+- [ ] `go test ./...` passes.
+- [ ] PLAN.md checkbox updated.
+- [ ] TASKS.md checkbox updated.
+- [ ] Commit includes code + tests + doc updates together.
+
+If any box is unchecked, the task is NOT done. Do not claim completion. Do not move on.
+
 ## Project
 Desktop app showing live flight information ("flightboard"), pulling from multiple flight data APIs. First/primary source: OpenSky Network (https://opensky-network.org). Other sources to be added later.
 
