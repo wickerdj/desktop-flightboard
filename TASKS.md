@@ -80,3 +80,4 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
 - [x] Add docs/REMOTE-DEV.md
+- [x] Add docs/FIELDS.md

@@ -63,3 +63,4 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Add docs/FYNE.md (Fyne reference)
 - [x] Add docs/UI-SPEC.md (UI specification)
 - [x] Add docs/REMOTE-DEV.md (VS Code remote setup)
+- [x] Add docs/FIELDS.md (field explanations)
