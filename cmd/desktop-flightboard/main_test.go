@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"testing"
 	"time"
 )
@@ -27,6 +28,20 @@ func TestFormatCountdown(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 	if got := formatCountdown(-1 * time.Second); got != "Next refresh in 0s" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestFormatUpdateStatus(t *testing.T) {
+	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	if got := formatUpdateStatus(now, 7); got != "Updated 03:04:05: 7 flights" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestFormatRefreshError(t *testing.T) {
+	err := errors.New("boom")
+	if got := formatRefreshError(err); got != "Error: boom" {
 		t.Fatalf("got %q", got)
 	}
 }

@@ -83,7 +83,7 @@ func main() {
 		if err != nil {
 			mygo.RunOnMain(func() {
 				state.mu.Lock()
-				state.status = "Error: " + err.Error()
+				state.status = formatRefreshError(err)
 				state.mu.Unlock()
 				if appWindow != nil {
 					appWindow.Invalidate()
@@ -97,7 +97,7 @@ func main() {
 		mygo.RunOnMain(func() {
 			state.mu.Lock()
 			state.flights = store.List()
-			state.status = fmt.Sprintf("Updated %s: %d flights", time.Now().Format("15:04:05"), len(flights))
+			state.status = formatUpdateStatus(time.Now(), len(flights))
 			state.mu.Unlock()
 			state.nextMu.Lock()
 			state.nextRefresh = time.Now().Add(cfg.PollInterval)
@@ -269,6 +269,16 @@ func main() {
 
 	p.Stop()
 	cancel()
+}
+
+// formatUpdateStatus formats the success status message.
+func formatUpdateStatus(now time.Time, count int) string {
+	return fmt.Sprintf("Updated %s: %d flights", now.Format("15:04:05"), count)
+}
+
+// formatRefreshError formats an error status message.
+func formatRefreshError(err error) string {
+	return "Error: " + err.Error()
 }
 
 // formatCountdown formats remaining time until next refresh.
