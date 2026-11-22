@@ -86,6 +86,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Test: footer refresh visibility
 - [x] Fix: wire footer labels to status/countdown
 - [x] Test: categoryName maps codes to names
+- [x] Test: formatDetail includes labels and category translation
 - [x] Flight details popup labels (meters, m/s, degrees) and category names
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
