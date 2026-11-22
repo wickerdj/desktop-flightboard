@@ -157,6 +157,15 @@ jobs:
 - Sign binaries (cosign/gpg) and publish artifacts.
 - Run tests and vet as gates before release.
 
+### Release steps (manual)
+1. Update version in `go.mod`? (not required; use git tag).
+2. Run `go test ./...` and `go vet ./...`.
+3. Tag: `git tag v0.1.0 && git push origin v0.1.0`.
+4. Build per OS: `scripts/build.sh linux amd64`, etc.
+5. Sign artifacts: `cosign sign-blob` or `gpg --detach-sign`.
+6. Create GitHub/GitLab release and upload artifacts.
+7. Update changelog.
+
 ### Local/CI script
 - `scripts/build.sh [os] [arch]` runs vet, test, build, and fyne package.
 - Use in any CI system (GitLab, Jenkins, etc.) by invoking the script.
