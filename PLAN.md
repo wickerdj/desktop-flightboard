@@ -63,6 +63,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Remove OnGround column; color rows (white on ground, light blue airborne)
 - [x] Set header row height 30, data rows 24
 - [x] Extract verticalRateArrow helper with unit test
+- [x] Speed header "(m/s)"; widen Speed and Heading columns
 - [x] Add docs/FYNE.md (Fyne reference)
 - [x] Add docs/UI-SPEC.md (UI specification)
 - [x] Add docs/REMOTE-DEV.md (VS Code remote setup)

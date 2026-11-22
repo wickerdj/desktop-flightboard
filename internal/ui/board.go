@@ -83,7 +83,7 @@ func NewBoard(w fyne.Window) *Board {
 	t.CreateHeader = func() fyne.CanvasObject { return widget.NewLabel("") }
 	t.UpdateHeader = func(id widget.TableCellID, o fyne.CanvasObject) {
 		lbl := o.(*widget.Label)
-		headers := []string{"Callsign", "Altitude (meters)", "Speed", "Heading (degrees)", "Vertical Rate"}
+		headers := []string{"Callsign", "Altitude (meters)", "Speed (m/s)", "Heading (degrees)", "Vertical Rate"}
 		if id.Col >= 0 && id.Col < len(headers) {
 			lbl.SetText(headers[id.Col])
 		}
@@ -93,8 +93,8 @@ func NewBoard(w fyne.Window) *Board {
 	b.Table.SetRowHeight(-1, 30) // header row
 	b.Table.SetColumnWidth(0, 100) // callsign
 	b.Table.SetColumnWidth(1, 120) // altitude (meters)
-	b.Table.SetColumnWidth(2, 80)  // speed
-	b.Table.SetColumnWidth(3, 120) // heading (degrees)
+	b.Table.SetColumnWidth(2, 95)  // speed (m/s)
+	b.Table.SetColumnWidth(3, 135) // heading (degrees)
 	b.Table.SetColumnWidth(4, 100) // vertical rate
 	return b
 }
