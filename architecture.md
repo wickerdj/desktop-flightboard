@@ -7,20 +7,28 @@ Desktop app ("flightboard") showing live flight information from multiple provid
 ```
 cmd/desktop-flightboard/main.go   # entrypoint
 internal/
-  app/      # Fyne app bootstrap, window, view routing
-  ui/       # Fyne views: board table, detail panel, status bar
-  domain/   # Flight, Aircraft, Position, Airport (provider-agnostic)
-  providers/# FlightProvider interface + registry (multi-source)
-  opensky/  # OpenSky client, OAuth2 token manager, DTOs, mapper
-  cache/    # in-memory TTL cache of latest states
-  poller/   # scheduled refresh, backoff, credit-aware
-  config/   # env-based config (OPENSKY_CLIENT_ID/SECRET, intervals)
+  app/       # Fyne app bootstrap, window
+  ui/        # Fyne views: board table, footer, detail dialog, status bar, settings
+  domain/    # Flight (provider-agnostic)
+  providers/ # FlightProvider interface + registry (multi-source)
+  opensky/   # OpenSky client, OAuth2 token manager, DTOs, mapper, region
+  cache/     # in-memory TTL cache of latest states
+  poller/    # scheduled refresh, backoff, credit-aware
+  config/    # JSON settings + env secrets
+  logging/   # log file creation and level parsing
 ```
 
 ## Key interfaces
-- `providers.FlightProvider`: `Name() string`, `States(ctx, bbox) ([]domain.Flight, error)`, `Flights(ctx, begin, end) (...)`.
-- `cache.Store`: `Put/Get/List` with TTL; keyed by ICAO24.
-- Token manager (opensky) mirrors Python TokenManager pattern: refresh 30s before 30-min expiry; single shared instance.
+- `providers.FlightProvider`: `Name() string`, `States(ctx, lat, lon, radiusMiles) ([]domain.Flight, error)`.
+- `cache.Store`: concrete TTL store; `Put/Get/List`; keyed by ICAO24.
+- Token manager (opensky): OAuth2 client credentials; refresh 30s before 30-min expiry; single shared instance; anonymous mode when no creds.
+- `ui.Footer`, `ui.Board`, `ui.StatusBar`, `ui.RefreshButton` widgets.
+
+## Data flow
+1. `poller` ticks (configurable interval, default 10 min) → calls active providers.
+2. Provider maps raw DTOs → `domain.Flight`, writes to `cache`.
+3. UI updates wrapped in `fyne.Do` (thread-safe).
+4. Errors surface in status bar; cached data retained; backoff on 429.
 
 ## Data flow
 1. `poller` ticks (default 10s anonymous / 5s auth resolution) → calls active providers.
@@ -41,7 +49,7 @@ internal/
 
 ## Config
 - Secrets (env only, never committed): `OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`.
-- Settings (UI + JSON file): center lat/lon, radius (mi), poll interval, refresh-button visibility, board columns (v1 fixed).
+- Settings (UI + JSON file): center lat/lon, radius (mi), poll interval, refresh-button visibility, log level, log file path.
 
 ## Resolved decisions (see docs/adr/)
 - Map view: table-only for v1 (Fyne has no built-in map widget).
