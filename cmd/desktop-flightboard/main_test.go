@@ -21,6 +21,3 @@ func TestVerticalRateArrow(t *testing.T) {
 
 func ptr(v float64) *float64 { return &v }
 
-func TestMainPackageCompiles(t *testing.T) {
-	// placeholder to satisfy TDD proxy for wiring changes
-}
