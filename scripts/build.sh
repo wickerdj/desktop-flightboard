@@ -13,9 +13,6 @@ echo "==> go test"
 go test ./...
 
 echo "==> go build"
-go build -o "desktop-flightboard-${OS}-${ARCH}" ./cmd/desktop-flightboard
-
-echo "==> fyne package (${OS}/${ARCH})"
-fyne package -os "${OS}" -arch "${ARCH}"
+CGO_ENABLED=0 GOOS="${OS}" GOARCH="${ARCH}" go build -o "desktop-flightboard-${OS}-${ARCH}" ./cmd/desktop-flightboard
 
 echo "Done."

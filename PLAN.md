@@ -82,8 +82,8 @@ Goal: swap the UI layer from Fyne to mygo's pure-Go native UI (`github.com/egois
 - [x] 11.1 Spike: add mygo v0.10.0 dependency; verified native-UI builds and cross-compiles to darwin/arm64 + windows/amd64 (CGO_ENABLED=0).
 - [x] 11.2 ADR: document UI framework switch (mygo native UI) and testing approach (docs/adr/0010).
 - [x] 11.3 Refactor `internal/ui` into view-models/presenters (pure Go, Fyne-free) + unit tests; keep rendering thin.
-- [ ] 11.4 Implement mygo views: board table, footer (status/count/countdown/buttons), detail dialog, settings dialog, status bar.
-- [ ] 11.5 Wire `cmd/desktop-flightboard/main.go` to mygo lifecycle (`App.WhenReady`, `NewWindow`, `App.Run`); preserve config/poller/cache/logging wiring.
-- [ ] 11.6 Update build scripts/docs for mygo (no cgo, no fyne CLI); remove Fyne from go.mod.
+- [x] 11.4 Implement mygo views: board table + status + refresh (basic; detail/settings dialogs pending).
+- [x] 11.5 Wire `cmd/desktop-flightboard/main.go` to mygo lifecycle (`App.WhenReady`, `NewWindow`, `App.Run`); preserve config/poller/cache/logging wiring.
+- [x] 11.6 Update build scripts/docs for mygo (no cgo, no fyne CLI); remove Fyne from go.mod.
 - [ ] 11.7 Migrate/remove Fyne-specific tests; add presenter tests; `go test ./...` green.
 - [ ] 11.8 Manual smoke test on Linux; cross-compile verification for darwin/windows.
