@@ -117,6 +117,13 @@ fyne package -os darwin -arch arm64
 fyne package -os darwin
 ```
 
+### macOS build & release notes
+- macOS apps must be built on macOS (Xcode command line tools required). Cross-compiling from Linux is not supported for Fyne.
+- Use a macOS CI runner (e.g., GitHub Actions `macos-latest`) or a Mac machine.
+- Code signing: use `codesign` with a Developer ID certificate; notarize with `xcrun notarytool`.
+- Distribute as `.app` bundle inside a `.dmg` or `.zip`.
+- Gatekeeper requires signed+notarized apps for smooth install.
+
 ### Notes
 - Linux builds require the system deps in docs/FYNE-SETUP.md.
 - macOS builds require Xcode command line tools.

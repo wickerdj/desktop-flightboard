@@ -61,6 +61,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Add CI/CD section to LEARNING.md
 - [x] Add build script for CI/CD
 - [x] Add release steps to LEARNING.md
+- [x] Add macOS build/release details
 
 ## Phase 7 — Logging
 - [x] Test: logger writes to file at configured level
