@@ -82,6 +82,8 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Test: verticalRateArrow returns correct glyphs
 - [x] Speed header "(m/s)"; widen Speed and Heading columns
 - [x] Footer layout: left status/count, center countdown, right buttons
+- [x] Test: NewFooter creates container
+- [x] Test: footer refresh visibility
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
 - [x] Add docs/REMOTE-DEV.md

@@ -103,19 +103,19 @@ func main() {
 	}()
 
 	// settings action
-	settingsBtn := widget.NewButton("Settings", func() {
+	footer := ui.NewFooter(cfg.RefreshButtonVisible, refreshFn, func() {
 		ui.ShowSettings(w, cfg, func(ns config.Settings) {
 			cfg = ns
 			_ = config.Save("config.json", cfg)
 			status.SetStatus("Settings saved")
 		})
 	})
+	// wire refresh button already created separately; use footer's refresh button
+	footer.RefreshButton.OnTapped = refreshFn
+	footer.StatusLabel = status.Label
+	footer.CountdownLabel = countdownLabel
 
-	leftBox := container.NewHBox(status.Label)
-	centerBox := container.NewCenter(countdownLabel)
-	rightBox := container.NewHBox(refresh.Button, settingsBtn)
-	footer := container.NewBorder(nil, nil, leftBox, rightBox, centerBox)
-	w.SetContent(container.NewBorder(nil, footer, nil, nil, board.Container()))
+	w.SetContent(container.NewBorder(nil, footer.Container, nil, nil, board.Container()))
 	w.Resize(fyne.NewSize(900, 600))
 	w.ShowAndRun()
 

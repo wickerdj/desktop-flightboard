@@ -65,6 +65,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Extract verticalRateArrow helper with unit test
 - [x] Speed header "(m/s)"; widen Speed and Heading columns
 - [x] Footer layout: left status/count, center countdown, right buttons
+- [x] Extract Footer component with unit tests
 - [x] Add docs/FYNE.md (Fyne reference)
 - [x] Add docs/UI-SPEC.md (UI specification)
 - [x] Add docs/REMOTE-DEV.md (VS Code remote setup)
