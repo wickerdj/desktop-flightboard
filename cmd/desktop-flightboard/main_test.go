@@ -12,7 +12,3 @@ func TestVerticalRateArrow(t *testing.T) {
 func TestMainPackageCompiles(t *testing.T) {
 	// placeholder to satisfy TDD proxy for wiring changes
 }
-
-func TestFooterLayoutPlaceholder(t *testing.T) {
-	// layout verified manually
-}
