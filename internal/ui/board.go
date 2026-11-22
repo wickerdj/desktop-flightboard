@@ -41,36 +41,8 @@ func NewBoard(w fyne.Window) *Board {
 				return
 			}
 			f := b.flights[id.Row]
-			// row background based on on-ground
-			if f.OnGround {
-				rect.FillColor = color.White
-			} else {
-				rect.FillColor = color.RGBA{R: 173, G: 216, B: 230, A: 255} // light blue
-			}
-			switch id.Col {
-			case 0:
-				lbl.SetText(f.Callsign)
-			case 1:
-				if f.BaroAltitude != nil {
-					lbl.SetText(fmt.Sprintf("%.0f", *f.BaroAltitude))
-				} else {
-					lbl.SetText("n/a")
-				}
-			case 2:
-				if f.Velocity != nil {
-					lbl.SetText(fmt.Sprintf("%.0f", *f.Velocity))
-				} else {
-					lbl.SetText("n/a")
-				}
-			case 3:
-				if f.TrueTrack != nil {
-					lbl.SetText(fmt.Sprintf("%.0f", *f.TrueTrack))
-				} else {
-					lbl.SetText("n/a")
-				}
-			case 4:
-				lbl.SetText(verticalRateArrow(f.VerticalRate))
-			}
+			rect.FillColor = rowBackgroundColor(f.OnGround)
+			lbl.SetText(boardCellText(f, id.Col))
 			cont.Refresh()
 		},
 	)
@@ -106,6 +78,40 @@ func (b *Board) SetFlights(flights []domain.Flight) {
 		b.Table.SetRowHeight(i, 24)
 	}
 	b.Table.Refresh()
+}
+
+// boardCellText returns the text for a given flight and column.
+func boardCellText(f domain.Flight, col int) string {
+	switch col {
+	case 0:
+		return f.Callsign
+	case 1:
+		if f.BaroAltitude != nil {
+			return fmt.Sprintf("%.0f", *f.BaroAltitude)
+		}
+		return "n/a"
+	case 2:
+		if f.Velocity != nil {
+			return fmt.Sprintf("%.0f", *f.Velocity)
+		}
+		return "n/a"
+	case 3:
+		if f.TrueTrack != nil {
+			return fmt.Sprintf("%.0f", *f.TrueTrack)
+		}
+		return "n/a"
+	case 4:
+		return verticalRateArrow(f.VerticalRate)
+	}
+	return ""
+}
+
+// rowBackgroundColor returns the row background color based on on-ground status.
+func rowBackgroundColor(onGround bool) color.Color {
+	if onGround {
+		return color.White
+	}
+	return color.RGBA{R: 173, G: 216, B: 230, A: 255}
 }
 
 // verticalRateArrow returns an arrow glyph for a vertical rate.

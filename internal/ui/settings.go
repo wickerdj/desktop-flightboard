@@ -40,16 +40,27 @@ func ShowSettings(parent fyne.Window, s config.Settings, onSave func(config.Sett
 		if !ok {
 			return
 		}
-		lat, _ := strconv.ParseFloat(latEntry.Text, 64)
-		lon, _ := strconv.ParseFloat(lonEntry.Text, 64)
-		r, _ := strconv.Atoi(radiusEntry.Text)
-		ns := s
-		ns.CenterLat = lat
-		ns.CenterLon = lon
-		ns.RadiusMiles = r
-		ns.RefreshButtonVisible = refreshCheck.Checked
-		ns.LogLevel = logLevelSelect.Selected
+		ns := parseSettings(s, latEntry.Text, lonEntry.Text, radiusEntry.Text, refreshCheck.Checked, logLevelSelect.Selected)
 		onSave(ns)
 	}, parent)
 	d.Show()
+}
+
+// parseSettings applies form field values onto a base settings value.
+func parseSettings(base config.Settings, latText, lonText, radiusText string, refreshVisible bool, logLevel string) config.Settings {
+	ns := base
+	if lat, err := strconv.ParseFloat(latText, 64); err == nil {
+		ns.CenterLat = lat
+	}
+	if lon, err := strconv.ParseFloat(lonText, 64); err == nil {
+		ns.CenterLon = lon
+	}
+	if r, err := strconv.Atoi(radiusText); err == nil {
+		ns.RadiusMiles = r
+	}
+	ns.RefreshButtonVisible = refreshVisible
+	if logLevel != "" {
+		ns.LogLevel = logLevel
+	}
+	return ns
 }
