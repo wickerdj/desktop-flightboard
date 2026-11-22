@@ -38,9 +38,18 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 - Work and commit on that branch; open a PR for review when the task is done.
 - TDD: failing test first, then code, then refactor; run `go test ./...` after each change.
 
+## TDD (mandatory — no exceptions)
+Order of work for every change:
+1. Write a failing test first (new or modified).
+2. Run `go test` and confirm it fails for the expected reason.
+3. Write the minimal code to make it pass.
+4. Run `go test` and confirm it passes.
+5. Refactor if needed, keeping tests green.
+Never write implementation code before a failing test exists.
+
 ## Definition of Done (mandatory — check every item before committing)
-1. Code change implemented.
-2. A unit test covers the change (new or updated), and `go test ./...` passes.
+1. Failing test written FIRST, then code (TDD order).
+2. `go test ./...` passes.
 3. PLAN.md checkbox updated for the item.
 4. TASKS.md checkbox updated for the item.
 5. If a new phase/feature, entries added to BOTH files BEFORE implementation.
