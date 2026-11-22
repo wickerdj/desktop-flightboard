@@ -189,6 +189,9 @@ func main() {
 					txt = pres.VerticalRateArrow(flights[row].VerticalRate)
 				}
 				el := ui.Text(c, txt).SingleLine().Fill()
+				if col == 4 {
+					el.Bold().TextAlign(ui.Center)
+				}
 				if !flights[row].OnGround {
 					el.Background(ui.RGBA(173, 216, 230, 255))
 				} else {
