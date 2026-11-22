@@ -72,7 +72,7 @@ func NewBoard(w fyne.Window) *Board {
 	}
 	b.Table = t
 	// Default sizing so labels are not clipped.
-	b.Table.SetRowHeight(-1, 24)
+	b.Table.SetRowHeight(-1, 30) // header row
 	b.Table.SetColumnWidth(0, 100) // callsign
 	b.Table.SetColumnWidth(1, 90)  // altitude
 	b.Table.SetColumnWidth(2, 80)  // speed
@@ -84,6 +84,9 @@ func NewBoard(w fyne.Window) *Board {
 // SetFlights updates the displayed flights.
 func (b *Board) SetFlights(flights []domain.Flight) {
 	b.flights = flights
+	for i := range flights {
+		b.Table.SetRowHeight(i, 24)
+	}
 	b.Table.Refresh()
 }
 
