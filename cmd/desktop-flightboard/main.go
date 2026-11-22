@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"sync"
 	"time"
 
 	"fyne.io/fyne/v2"
@@ -46,6 +47,10 @@ func main() {
 	board := ui.NewBoard(w)
 	status := ui.NewStatusBar()
 	refresh := ui.NewRefreshButton(nil, cfg.RefreshButtonVisible)
+	countdownLabel := widget.NewLabel("")
+
+	var nextMu sync.Mutex
+	nextRefresh := time.Now().Add(cfg.PollInterval)
 
 	refreshFn := func() {
 		flights, err := client.States(context.Background(), cfg.CenterLat, cfg.CenterLon, float64(cfg.RadiusMiles))
@@ -60,6 +65,9 @@ func main() {
 			board.SetFlights(store.List())
 			status.SetStatus(fmt.Sprintf("Updated %s: %d flights", time.Now().Format("15:04:05"), len(flights)))
 		})
+		nextMu.Lock()
+		nextRefresh = time.Now().Add(cfg.PollInterval)
+		nextMu.Unlock()
 	}
 	refresh.Button.OnTapped = refreshFn
 
@@ -72,6 +80,28 @@ func main() {
 	defer cancel()
 	p.Start(ctx)
 
+	// countdown goroutine
+	go func() {
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				nextMu.Lock()
+				rem := time.Until(nextRefresh)
+				nextMu.Unlock()
+				if rem < 0 {
+					rem = 0
+				}
+				fyne.Do(func() {
+					countdownLabel.SetText(fmt.Sprintf("Next refresh in %ds", int(rem.Seconds())))
+				})
+			}
+		}
+	}()
+
 	// settings action
 	settingsBtn := widget.NewButton("Settings", func() {
 		ui.ShowSettings(w, cfg, func(ns config.Settings) {
@@ -81,7 +111,11 @@ func main() {
 		})
 	})
 
-	w.SetContent(container.NewBorder(nil, container.NewHBox(status.Label, refresh.Button, settingsBtn), nil, nil, board.Container()))
+	leftBox := container.NewHBox(status.Label)
+	centerBox := container.NewCenter(countdownLabel)
+	rightBox := container.NewHBox(refresh.Button, settingsBtn)
+	footer := container.NewBorder(nil, nil, leftBox, rightBox, centerBox)
+	w.SetContent(container.NewBorder(nil, footer, nil, nil, board.Container()))
 	w.Resize(fyne.NewSize(900, 600))
 	w.ShowAndRun()
 

@@ -81,6 +81,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Set header row height 30, data rows 24
 - [x] Test: verticalRateArrow returns correct glyphs
 - [x] Speed header "(m/s)"; widen Speed and Heading columns
+- [x] Footer layout: left status/count, center countdown, right buttons
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
 - [x] Add docs/REMOTE-DEV.md
