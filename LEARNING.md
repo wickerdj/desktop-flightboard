@@ -122,6 +122,41 @@ fyne package -os darwin
 - macOS builds require Xcode command line tools.
 - Set `GOOS`/`GOARCH` for `go build` cross-compilation when not using fyne.
 
+## CI/CD (standard approach)
+
+### GitHub Actions example
+```yaml
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Install Linux deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libwayland-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libxkbcommon-dev libxxf86vm-dev
+      - name: Build
+        run: go build ./...
+      - name: Test
+        run: go test ./...
+      - name: Vet
+        run: go vet ./...
+```
+
+### Release pipeline
+- Use GoReleaser or `fyne package` per OS in a release workflow.
+- Sign binaries (cosign/gpg) and publish artifacts.
+- Run tests and vet as gates before release.
+
 ### Distribution
 - Ship the `.tar.xz` (Linux) / installer (Windows) / `.app` (macOS).
 - Code signing per platform (not yet configured).
