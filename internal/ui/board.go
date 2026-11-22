@@ -69,15 +69,7 @@ func NewBoard(w fyne.Window) *Board {
 					lbl.SetText("n/a")
 				}
 			case 4:
-				if f.VerticalRate == nil {
-					lbl.SetText("")
-				} else if *f.VerticalRate > 0 {
-					lbl.SetText("↑")
-				} else if *f.VerticalRate < 0 {
-					lbl.SetText("↓")
-				} else {
-					lbl.SetText("→")
-				}
+				lbl.SetText(verticalRateArrow(f.VerticalRate))
 			}
 			cont.Refresh()
 		},
@@ -114,6 +106,20 @@ func (b *Board) SetFlights(flights []domain.Flight) {
 		b.Table.SetRowHeight(i, 24)
 	}
 	b.Table.Refresh()
+}
+
+// verticalRateArrow returns an arrow glyph for a vertical rate.
+func verticalRateArrow(v *float64) string {
+	if v == nil {
+		return ""
+	}
+	if *v > 0 {
+		return "↑"
+	}
+	if *v < 0 {
+		return "↓"
+	}
+	return "→"
 }
 
 // Container returns the board's root container.
