@@ -61,6 +61,15 @@ func NewBoard(w fyne.Window) *Board {
 			ShowDetail(w, b.flights[id.Row])
 		}
 	}
+	t.ShowHeaderRow = true
+	t.CreateHeader = func() fyne.CanvasObject { return widget.NewLabel("") }
+	t.UpdateHeader = func(id widget.TableCellID, o fyne.CanvasObject) {
+		lbl := o.(*widget.Label)
+		headers := []string{"Callsign", "Altitude", "Speed", "Heading", "Category"}
+		if id.Col >= 0 && id.Col < len(headers) {
+			lbl.SetText(headers[id.Col])
+		}
+	}
 	b.Table = t
 	// Default sizing so labels are not clipped.
 	b.Table.SetRowHeight(-1, 24)
