@@ -144,16 +144,6 @@ func main() {
 		state.mu.Unlock()
 
 		ui.Column(c).Fill().Gap(8).Children(func() {
-			ui.Row(c).Gap(8).Children(func() {
-				ui.Text(c, status)
-				ui.Text(c, countdown)
-				if ui.PrimaryButton(c, "Refresh").Clicked() {
-					go refreshFn()
-				}
-				if ui.Button(c, "Settings").Clicked() {
-					mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = true; state.mu.Unlock() })
-				}
-			})
 			cols := []ui.TableColumn{
 				{Title: "Callsign"},
 				{Title: "Altitude (meters)", Width: 120},
@@ -162,32 +152,52 @@ func main() {
 				{Title: "Vertical Rate", Width: 100},
 			}
 			ui.Table(c, nil, cols, len(flights), func(row, col int) {
+				var txt string
 				switch col {
 				case 0:
-					ui.Text(c, flights[row].Callsign).SingleLine()
+					txt = flights[row].Callsign
 				case 1:
 					if flights[row].BaroAltitude != nil {
-						ui.Text(c, fmt.Sprintf("%.0f", *flights[row].BaroAltitude)).SingleLine()
+						txt = fmt.Sprintf("%.0f", *flights[row].BaroAltitude)
 					} else {
-						ui.Text(c, "n/a").SingleLine()
+						txt = "n/a"
 					}
 				case 2:
 					if flights[row].Velocity != nil {
-						ui.Text(c, fmt.Sprintf("%.0f", *flights[row].Velocity)).SingleLine()
+						txt = fmt.Sprintf("%.0f", *flights[row].Velocity)
 					} else {
-						ui.Text(c, "n/a").SingleLine()
+						txt = "n/a"
 					}
 				case 3:
 					if flights[row].TrueTrack != nil {
-						ui.Text(c, fmt.Sprintf("%.0f", *flights[row].TrueTrack)).SingleLine()
+						txt = fmt.Sprintf("%.0f", *flights[row].TrueTrack)
 					} else {
-						ui.Text(c, "n/a").SingleLine()
+						txt = "n/a"
 					}
 				case 4:
-					ui.Text(c, pres.VerticalRateArrow(flights[row].VerticalRate)).SingleLine()
+					txt = pres.VerticalRateArrow(flights[row].VerticalRate)
 				}
-				_ = row
+				el := ui.Text(c, txt).SingleLine()
+				if !flights[row].OnGround {
+					el.Background(ui.RGBA(173, 216, 230, 255))
+				} else {
+					el.Background(ui.RGBA(255, 255, 255, 255))
+				}
+				_ = el
 			}).Grow(1)
+
+			ui.Row(c).Gap(8).Justify(ui.SpaceBetween).Children(func() {
+				ui.Text(c, status)
+				ui.Text(c, countdown)
+				ui.Row(c).Gap(8).Children(func() {
+					if ui.PrimaryButton(c, "Refresh").Clicked() {
+						go refreshFn()
+					}
+					if ui.Button(c, "Settings").Clicked() {
+						mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = true; state.mu.Unlock() })
+					}
+				})
+			})
 		})
 
 		// detail modal
