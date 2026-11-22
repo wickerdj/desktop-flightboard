@@ -74,6 +74,8 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 
 ## Phase 9 — UI sizing, Fyne docs, remote dev
 - [x] Fix table row height and column widths
+- [x] Test: board has header row
+- [x] Add column headers to table
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md
 - [x] Add docs/REMOTE-DEV.md
