@@ -119,7 +119,7 @@ func main() {
 				}
 				mygo.RunOnMain(func() {
 					state.mu.Lock()
-					state.countdown = fmt.Sprintf("Next refresh in %ds", int(rem.Seconds()))
+					state.countdown = formatCountdown(rem)
 					state.mu.Unlock()
 				})
 			}
@@ -255,6 +255,14 @@ func main() {
 
 	p.Stop()
 	cancel()
+}
+
+// formatCountdown formats remaining time until next refresh.
+func formatCountdown(rem time.Duration) string {
+	if rem < 0 {
+		rem = 0
+	}
+	return fmt.Sprintf("Next refresh in %ds", int(rem.Seconds()))
 }
 
 func verticalRateArrow(v *float64) string {

@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 func TestVerticalRateArrow(t *testing.T) {
 	cases := []struct {
@@ -19,5 +22,13 @@ func TestVerticalRateArrow(t *testing.T) {
 	}
 }
 
-func ptr(v float64) *float64 { return &v }
+func TestFormatCountdown(t *testing.T) {
+	if got := formatCountdown(5 * time.Second); got != "Next refresh in 5s" {
+		t.Fatalf("got %q", got)
+	}
+	if got := formatCountdown(-1 * time.Second); got != "Next refresh in 0s" {
+		t.Fatalf("got %q", got)
+	}
+}
 
+func ptr(v float64) *float64 { return &v }
