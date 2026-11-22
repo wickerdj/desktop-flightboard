@@ -46,4 +46,15 @@ func TestFormatRefreshError(t *testing.T) {
 	}
 }
 
+func TestShouldBoldVerticalRate(t *testing.T) {
+	if !shouldBoldVerticalRate(4) {
+		t.Fatal("column 4 should be bold")
+	}
+	for _, c := range []int{0, 1, 2, 3, 5} {
+		if shouldBoldVerticalRate(c) {
+			t.Fatalf("column %d should not be bold", c)
+		}
+	}
+}
+
 func ptr(v float64) *float64 { return &v }

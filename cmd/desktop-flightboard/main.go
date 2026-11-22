@@ -189,7 +189,7 @@ func main() {
 					txt = pres.VerticalRateArrow(flights[row].VerticalRate)
 				}
 				el := ui.Text(c, txt).SingleLine().Fill()
-				if col == 4 {
+				if shouldBoldVerticalRate(col) {
 					el.Bold().TextAlign(ui.Center)
 				}
 				if !flights[row].OnGround {
@@ -282,6 +282,11 @@ func formatUpdateStatus(now time.Time, count int) string {
 // formatRefreshError formats an error status message.
 func formatRefreshError(err error) string {
 	return "Error: " + err.Error()
+}
+
+// shouldBoldVerticalRate reports whether the given column is the vertical-rate column.
+func shouldBoldVerticalRate(col int) bool {
+	return col == 4
 }
 
 // formatCountdown formats remaining time until next refresh.
