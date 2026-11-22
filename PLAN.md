@@ -71,3 +71,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 - [x] Add docs/UI-SPEC.md (UI specification)
 - [x] Add docs/REMOTE-DEV.md (VS Code remote setup)
 - [x] Add docs/FIELDS.md (field explanations)
+
+### Phase 10 — Platform options research
+- [x] Research cross-platform UI options
+- [x] Create docs/PLATFORM-OPTIONS.md

@@ -100,3 +100,10 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Add docs/FIELDS.md
 - [x] Expand LEARNING.md with details
 - [x] Align architecture.md with current code
+- [x] Add Linux/macOS distribution build details
+- [x] Add CI/CD section to LEARNING.md
+- [x] Add build script for CI/CD
+- [x] Add release steps to LEARNING.md
+- [x] Add macOS build/release details
+- [x] Research cross-platform UI options
+- [x] Create docs/PLATFORM-OPTIONS.md
