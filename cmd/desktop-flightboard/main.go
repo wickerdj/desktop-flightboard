@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strconv"
 	"sync"
 	"time"
 
@@ -16,6 +17,7 @@ import (
 	"github.com/wick/desktop-flightboard/internal/logging"
 	"github.com/wick/desktop-flightboard/internal/opensky"
 	"github.com/wick/desktop-flightboard/internal/poller"
+	pres "github.com/wick/desktop-flightboard/internal/ui"
 )
 
 type appState struct {
@@ -24,9 +26,19 @@ type appState struct {
 	status      string
 	countdown   string
 	cfg         config.Settings
-	store       *cache.Store // not actually used as pointer; keep for compat
+	store       *cache.Store
 	nextRefresh time.Time
 	nextMu      sync.Mutex
+
+	showSettings bool
+	setLat       string
+	setLon       string
+	setRadius    string
+	setRefresh   bool
+	setLogLevel  string
+
+	showDetail bool
+	detail     domain.Flight
 }
 
 func main() {
@@ -52,7 +64,17 @@ func main() {
 	client := opensky.NewClient("", tm)
 	store := cache.New(cfg.PollInterval)
 
-	state := &appState{cfg: cfg, status: "Starting...", countdown: "", nextRefresh: time.Now().Add(cfg.PollInterval)}
+	state := &appState{
+		cfg:         cfg,
+		status:      "Starting...",
+		store:       store,
+		nextRefresh: time.Now().Add(cfg.PollInterval),
+		setLat:      fmt.Sprintf("%f", cfg.CenterLat),
+		setLon:      fmt.Sprintf("%f", cfg.CenterLon),
+		setRadius:   strconv.Itoa(cfg.RadiusMiles),
+		setRefresh:  cfg.RefreshButtonVisible,
+		setLogLevel: cfg.LogLevel,
+	}
 
 	refreshFn := func() {
 		flights, err := client.States(context.Background(), cfg.CenterLat, cfg.CenterLon, float64(cfg.RadiusMiles))
@@ -115,6 +137,10 @@ func main() {
 		flights := append([]domain.Flight(nil), state.flights...)
 		status := state.status
 		countdown := state.countdown
+		cfg := state.cfg
+		showSettings := state.showSettings
+		showDetail := state.showDetail
+		detail := state.detail
 		state.mu.Unlock()
 
 		ui.Column(c).Fill().Gap(8).Children(func() {
@@ -123,6 +149,9 @@ func main() {
 				ui.Text(c, countdown)
 				if ui.PrimaryButton(c, "Refresh").Clicked() {
 					go refreshFn()
+				}
+				if ui.Button(c, "Settings").Clicked() {
+					mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = true; state.mu.Unlock() })
 				}
 			})
 			cols := []ui.TableColumn{
@@ -155,10 +184,50 @@ func main() {
 						ui.Text(c, "n/a").SingleLine()
 					}
 				case 4:
-					ui.Text(c, verticalRateArrow(flights[row].VerticalRate)).SingleLine()
+					ui.Text(c, pres.VerticalRateArrow(flights[row].VerticalRate)).SingleLine()
 				}
+				_ = row
 			}).Grow(1)
 		})
+
+		// detail modal
+		ui.Modal(c, &showDetail, func() {
+			ui.Text(c, pres.FormatDetail(detail)).SingleLine()
+			if ui.Button(c, "Close").Clicked() {
+				mygo.RunOnMain(func() { state.mu.Lock(); state.showDetail = false; state.mu.Unlock() })
+			}
+		})
+		_ = showDetail
+
+		// settings modal
+		ui.Modal(c, &showSettings, func() {
+			ui.Text(c, "Settings").Bold()
+			ui.Text(c, "Center latitude")
+			ui.TextInput(c, &state.setLat)
+			ui.Text(c, "Center longitude")
+			ui.TextInput(c, &state.setLon)
+			ui.Text(c, "Radius (miles)")
+			ui.TextInput(c, &state.setRadius)
+			ui.Checkbox(c, &state.setRefresh, "Show refresh button")
+			ui.Text(c, "Log level")
+			ui.TextInput(c, &state.setLogLevel)
+			ui.Row(c).Gap(8).Justify(ui.End).Children(func() {
+				if ui.Button(c, "Cancel").Clicked() {
+					mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = false; state.mu.Unlock() })
+				}
+				if ui.PrimaryButton(c, "Save").Clicked() {
+					ns := pres.ParseSettings(cfg, state.setLat, state.setLon, state.setRadius, state.setRefresh, state.setLogLevel)
+					mygo.RunOnMain(func() {
+						state.mu.Lock()
+						state.cfg = ns
+						state.showSettings = false
+						state.mu.Unlock()
+					})
+					_ = config.Save("config.json", ns)
+				}
+			})
+		})
+		_ = cfg
 	}
 
 	mygo.App.WhenReady(func() {

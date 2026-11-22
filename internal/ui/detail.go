@@ -6,6 +6,9 @@ import (
 	"github.com/wick/desktop-flightboard/internal/domain"
 )
 
+// FormatDetail is the exported form of formatDetail.
+func FormatDetail(f domain.Flight) string { return formatDetail(f) }
+
 // formatDetail builds the detail text for a flight.
 func formatDetail(f domain.Flight) string {
 	return fmt.Sprintf(

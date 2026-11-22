@@ -41,6 +41,9 @@ func rowBackgroundColor(onGround bool) color.Color {
 	return color.RGBA{R: 173, G: 216, B: 230, A: 255}
 }
 
+// VerticalRateArrow is the exported form of verticalRateArrow.
+func VerticalRateArrow(v *float64) string { return verticalRateArrow(v) }
+
 // verticalRateArrow returns an arrow glyph for a vertical rate.
 func verticalRateArrow(v *float64) string {
 	if v == nil {

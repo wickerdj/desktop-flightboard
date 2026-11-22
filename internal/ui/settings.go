@@ -6,6 +6,11 @@ import (
 	"github.com/wick/desktop-flightboard/internal/config"
 )
 
+// ParseSettings is the exported form of parseSettings.
+func ParseSettings(base config.Settings, latText, lonText, radiusText string, refreshVisible bool, logLevel string) config.Settings {
+	return parseSettings(base, latText, lonText, radiusText, refreshVisible, logLevel)
+}
+
 // parseSettings applies form field values onto a base settings value.
 func parseSettings(base config.Settings, latText, lonText, radiusText string, refreshVisible bool, logLevel string) config.Settings {
 	ns := base
