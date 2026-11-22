@@ -57,12 +57,12 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 
 ## TDD (mandatory — no exceptions)
 Order of work for every change:
-1. Write a failing test first (new or modified).
+1. Write a failing test first (new or modified). The test must be meaningful and exercise real behavior; placeholder tests (e.g. `TestXxxCompiles`, empty bodies) are forbidden.
 2. Run `go test` and confirm it fails for the expected reason.
 3. Write the minimal code to make it pass.
 4. Run `go test` and confirm it passes.
 5. Refactor if needed, keeping tests green.
-Never write implementation code before a failing test exists.
+Never write implementation code before a failing test exists. Never use `--no-verify` to bypass hooks; fix the underlying issue instead.
 
 ## Definition of Done (mandatory — check every item before committing)
 1. Failing test written FIRST, then code (TDD order).
