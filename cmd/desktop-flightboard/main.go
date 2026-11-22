@@ -64,6 +64,8 @@ func main() {
 	client := opensky.NewClient("", tm)
 	store := cache.New(cfg.PollInterval)
 
+	var appWindow *mygo.Window
+
 	state := &appState{
 		cfg:         cfg,
 		status:      "Starting...",
@@ -83,6 +85,9 @@ func main() {
 				state.mu.Lock()
 				state.status = "Error: " + err.Error()
 				state.mu.Unlock()
+				if appWindow != nil {
+					appWindow.Invalidate()
+				}
 			})
 			return
 		}
@@ -97,6 +102,9 @@ func main() {
 			state.nextMu.Lock()
 			state.nextRefresh = time.Now().Add(cfg.PollInterval)
 			state.nextMu.Unlock()
+			if appWindow != nil {
+				appWindow.Invalidate()
+			}
 		})
 	}
 
@@ -121,6 +129,9 @@ func main() {
 					state.mu.Lock()
 					state.countdown = formatCountdown(rem)
 					state.mu.Unlock()
+					if appWindow != nil {
+						appWindow.Invalidate()
+					}
 				})
 			}
 		}
@@ -194,7 +205,7 @@ func main() {
 						go refreshFn()
 					}
 					if ui.Button(c, "Settings").Clicked() {
-						mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = true; state.mu.Unlock() })
+						mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = true; state.mu.Unlock(); if appWindow != nil { appWindow.Invalidate() } })
 					}
 				})
 			})
@@ -204,7 +215,7 @@ func main() {
 		ui.Modal(c, &showDetail, func() {
 			ui.Text(c, pres.FormatDetail(detail)).SingleLine()
 			if ui.Button(c, "Close").Clicked() {
-				mygo.RunOnMain(func() { state.mu.Lock(); state.showDetail = false; state.mu.Unlock() })
+				mygo.RunOnMain(func() { state.mu.Lock(); state.showDetail = false; state.mu.Unlock(); if appWindow != nil { appWindow.Invalidate() } })
 			}
 		})
 		_ = showDetail
@@ -223,7 +234,7 @@ func main() {
 			ui.TextInput(c, &state.setLogLevel)
 			ui.Row(c).Gap(8).Justify(ui.End).Children(func() {
 				if ui.Button(c, "Cancel").Clicked() {
-					mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = false; state.mu.Unlock() })
+					mygo.RunOnMain(func() { state.mu.Lock(); state.showSettings = false; state.mu.Unlock(); if appWindow != nil { appWindow.Invalidate() } })
 				}
 				if ui.PrimaryButton(c, "Save").Clicked() {
 					ns := pres.ParseSettings(cfg, state.setLat, state.setLon, state.setRadius, state.setRefresh, state.setLogLevel)
@@ -232,6 +243,9 @@ func main() {
 						state.cfg = ns
 						state.showSettings = false
 						state.mu.Unlock()
+						if appWindow != nil {
+							appWindow.Invalidate()
+						}
 					})
 					_ = config.Save("config.json", ns)
 				}
@@ -241,7 +255,7 @@ func main() {
 	}
 
 	mygo.App.WhenReady(func() {
-		mygo.NewWindow(mygo.WindowOptions{
+		appWindow = mygo.NewWindow(mygo.WindowOptions{
 			Title:   "Desktop Flightboard",
 			Width:   900,
 			Height:  600,
