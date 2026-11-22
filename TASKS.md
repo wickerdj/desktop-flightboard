@@ -56,6 +56,7 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [ ] Manual smoke test (anonymous mode)
 - [x] `fyne package` for linux (desktop-flightboard.tar.xz)
 - [x] Complete LEARNING.md
+- [x] Expand LEARNING.md (language, patterns, deployment, glossary, references)
 
 ## Phase 7 — Logging
 - [x] Test: logger writes to file at configured level

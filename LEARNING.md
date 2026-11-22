@@ -1,26 +1,55 @@
 # Learning Guide — Desktop-Flightboard (Go)
 
-## 1. Go language basics used in this project
+> Written for a developer with C# experience learning Go through this project.
 
-- **Packages**: each directory is a package; `package main` is the entrypoint.
-- **Modules**: `go.mod` declares module path and Go version; dependencies managed via `go get`/`go mod tidy`.
-- **Structs & methods**: `type Flight struct {...}` with methods `(f Flight) ...` or pointer receivers.
-- **Interfaces**: `FlightProvider` defines behavior; any type implementing methods satisfies it (duck typing).
-- **Pointers**: `*float64` for nullable numeric fields; `&v` to take address.
-- **Error handling**: functions return `(value, error)`; callers check `if err != nil`.
-- **Context**: `context.Context` carries cancellation/deadlines across layers.
+## 1. Go vs C# — mental model
+
+| C# concept | Go equivalent | Notes |
+|---|---|---|
+| `namespace` / project | `package` + module | `go.mod` defines module path; dirs are packages. |
+| `class` | `struct` + methods | No classes/inheritance; use composition. |
+| `interface` | `interface` | Satisfied implicitly (duck typing); no `implements`. |
+| `public`/`private` | Capitalized / lowercase | Exported if first letter uppercase. |
+| `try/catch` | multiple return values `(T, error)` | No exceptions; handle errors explicitly. |
+| `null` | `nil` for pointers/slices/maps/interfaces | Value types have zero values, not null. |
+| `async/await` | goroutines + channels | No await; use `sync.WaitGroup`, channels, context. |
+| `lock` / `Monitor` | `sync.Mutex` / `sync.RWMutex` | Explicit lock/unlock; use `defer`. |
+| `IDisposable` | `defer Close()` or explicit | No `using`; defer handles cleanup. |
+| `IEnumerable` / LINQ | slices + `for range` | No LINQ; use loops or `samber/lo`. |
+| `Task` | goroutine | Fire-and-forget; coordinate via channels/context. |
+| `property` | exported field or getter method | No auto-properties; fields are public if capitalized. |
+| `constructor` | `NewXxx()` function | Convention, not language feature. |
+| `static` | package-level funcs/vars | No static keyword. |
+| `partial` / `extension methods` | not supported | Use composition or new types. |
+| `generics` | generics (Go 1.18+) | `func Foo[T any](x T)`. |
+| `delegate` / `event` | function values | Pass functions as arguments. |
+| `enum` | `const` + `iota` | No enum type; use typed constants. |
+
+## 2. Go language basics used in this project
+
+- **Packages**: each directory is a package; `package main` is the entrypoint. Import path = module path + dir.
+- **Modules**: `go.mod` declares module path and Go version; `go get`/`go mod tidy` manage deps.
+- **Structs & methods**: `type Flight struct {...}` with methods `(f Flight)` or pointer receivers `(f *Flight)`.
+- **Interfaces**: `FlightProvider` defines behavior; any type implementing methods satisfies it (duck typing). No explicit `implements`.
+- **Pointers**: `*float64` for nullable numeric fields; `&v` takes address; `*p` dereferences.
+- **Error handling**: functions return `(value, error)`; callers check `if err != nil`. No try/catch.
+- **Context**: `context.Context` carries cancellation/deadlines across layers; first param by convention.
 - **Goroutines**: `go func() {...}()` for concurrent work (poller, countdown).
-- **Channels**: used for signaling; `select` for multiplexing.
+- **Channels**: typed pipes for goroutine communication; `select` for multiplexing.
 - **sync.Mutex**: protects shared state (token cache, nextRefresh).
-- **defer**: schedules cleanup (file close, mutex unlock).
+- **defer**: schedules cleanup (file close, mutex unlock) on function return.
 - **Struct tags**: `json:"center_lat"` for serialization.
 - **Closures**: functions capturing variables (refreshFn).
 - **Zero values**: structs have safe zero values; tests check this.
+- **Slices**: dynamic arrays; `append`, `len`, `cap`. Beware shared backing arrays.
+- **Maps**: hash tables; `m[key]` with comma-ok idiom.
+- **Variadic**: `func f(args ...int)`.
+- **init()**: runs on package load; avoid side effects.
 
-## 2. Design patterns used
+## 3. Design patterns used
 
 ### Interface-based provider
-`providers.FlightProvider` abstracts data sources. OpenSky implements it; future providers can too. Enables mocking in tests.
+`providers.FlightProvider` abstracts data sources. OpenSky implements it; future providers can too. Enables mocking in tests. Mirrors C# interface + DI.
 
 ### Dependency injection
 Constructors (`NewClient`, `NewTokenManager`, `NewBoard`) receive dependencies explicitly. No globals. Improves testability.
@@ -35,23 +64,50 @@ Runs a function on a fixed interval with context cancellation and graceful shutd
 Caches OAuth2 tokens, refreshes 30s before expiry; single shared instance; supports anonymous mode.
 
 ### Threading model (Fyne)
-All UI mutations wrapped in `fyne.Do`. Background goroutines never touch widgets directly.
+All UI mutations wrapped in `fyne.Do`. Background goroutines never touch widgets directly. (C# equivalent: `Dispatcher.Invoke`.)
 
 ### Graceful shutdown
 Context cancellation + `poller.Stop()` waits for goroutine exit.
 
-## 3. Build process
+## 4. Build process
 - Prerequisites: Go 1.27, Fyne system deps (docs/FYNE-SETUP.md), Fyne CLI.
 - Commands: `go build ./...`, `go test ./...`, `go vet ./...`, `gofmt -w .`.
 - Fyne packaging: `fyne package -os <os>`; cross-build via `fyne-cross`.
 - TDD: failing test first, then code, then refactor.
 
-## 4. Deployment
-- Build per-OS binaries with `fyne package`.
-- Distribute installers; code signing per platform (TBD).
-- Config/secrets via env vars; settings via JSON + UI.
+## 5. Deployment
 
-## 5. Glossary
+### Local build
+```bash
+go build -o desktop-flightboard ./cmd/desktop-flightboard
+```
+
+### Linux package (Fyne)
+```bash
+go install fyne.io/fyne/v2/cmd/fyne@latest
+# requires Icon.png in source dir
+fyne package -os linux   # produces .tar.xz
+```
+
+### Cross-platform
+```bash
+# Windows
+fyne package -os windows
+# macOS
+fyne package -os darwin
+```
+
+### Distribution
+- Ship the `.tar.xz` (Linux) / installer (Windows) / `.app` (macOS).
+- Code signing per platform (not yet configured).
+- Config/secrets via env vars; settings via JSON + UI.
+- For headless/smoke testing: `xvfb-run -a ./desktop-flightboard`.
+
+### Runtime requirements
+- Linux: Wayland/X11 dev libs + runtime libs (see docs/FYNE-SETUP.md).
+- OpenSky credentials optional (anonymous mode default).
+
+## 6. Glossary
 - **Goroutine**: lightweight thread managed by Go runtime.
 - **Channel**: typed pipe for goroutine communication.
 - **Context**: carries deadlines/cancellation across API boundaries.
@@ -66,3 +122,37 @@ Context cancellation + `poller.Stop()` waits for goroutine exit.
 - **ICAO24**: unique 24-bit aircraft transponder address.
 - **Fyne**: pure-Go GUI toolkit; no web runtime.
 - **fyne.Do**: schedules a function on the UI thread.
+- **Module**: collection of packages versioned together via go.mod.
+- **Package**: directory of .go files sharing a package name.
+
+## 7. References (verified URLs)
+
+### Go language
+- Go Tour: https://go.dev/tour/
+- Effective Go: https://go.dev/doc/effective_go
+- Go by Example: https://gobyexample.com/
+- Go standard library: https://pkg.go.dev/std
+- Go modules reference: https://go.dev/ref/mod
+- Go generics tutorial: https://go.dev/doc/tutorial/generics
+
+### Testing
+- Go testing package: https://pkg.go.dev/testing
+- testify: https://github.com/stretchr/testify
+
+### Fyne
+- Fyne docs: https://docs.fyne.io/
+- Fyne getting started: https://docs.fyne.io/started/
+- Fyne widget catalog: https://docs.fyne.io/widget/
+- Fyne API: https://pkg.go.dev/fyne.io/fyne/v2
+
+### OpenSky Network
+- OpenSky API docs: https://openskynetwork.github.io/opensky-api/
+- REST API: https://openskynetwork.github.io/opensky-api/rest.html
+- OpenSky terms: https://opensky-network.org/about/terms-of-use
+
+### Project docs
+- Architecture: architecture.md
+- Fields: docs/FIELDS.md
+- Fyne setup: docs/FYNE-SETUP.md
+- UI spec: docs/UI-SPEC.md
+- Remote dev: docs/REMOTE-DEV.md
