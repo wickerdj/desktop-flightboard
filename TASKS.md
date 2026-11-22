@@ -76,7 +76,8 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Fix table row height and column widths
 - [x] Test: board has header row
 - [x] Add column headers to table
-- [x] Update board columns (Callsign, Altitude, Speed, Heading, Vertical rate, On ground)
+- [x] Update board columns (Callsign, Altitude (m), Speed, Heading (deg), Vertical Rate arrow)
+- [x] Remove OnGround column; color rows by on-ground status
 - [x] Set header row height 30, data rows 24
 - [x] Add docs/FYNE.md
 - [x] Add docs/UI-SPEC.md

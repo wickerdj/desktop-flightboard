@@ -6,11 +6,14 @@
 
 ## Board table columns
 1. Callsign (100px)
-2. Altitude (90px)
+2. Altitude (meters) (90px)
 3. Speed (80px)
-4. Heading (80px)
-5. Vertical rate (90px)
-6. On ground (90px)
+4. Heading (degrees) (80px)
+5. Vertical Rate (arrow: ↑/↓/→ or blank) (90px)
+
+## Row coloring
+- On ground: white background.
+- Airborne: light blue background.
 - Row height: 24px.
 
 ## Detail view

@@ -3,7 +3,10 @@ package ui
 import (
 	"fmt"
 
+	"image/color"
+
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
@@ -21,15 +24,29 @@ type Board struct {
 func NewBoard(w fyne.Window) *Board {
 	b := &Board{Window: w}
 	t := widget.NewTable(
-		func() (int, int) { return len(b.flights), 6 },
-		func() fyne.CanvasObject { return widget.NewLabel("") },
+		func() (int, int) { return len(b.flights), 5 },
+		func() fyne.CanvasObject {
+			rect := canvas.NewRectangle(color.White)
+			lbl := widget.NewLabel("")
+			return container.NewStack(rect, lbl)
+		},
 		func(id widget.TableCellID, o fyne.CanvasObject) {
-			lbl := o.(*widget.Label)
+			cont := o.(*fyne.Container)
+			rect := cont.Objects[0].(*canvas.Rectangle)
+			lbl := cont.Objects[1].(*widget.Label)
 			if id.Row >= len(b.flights) {
 				lbl.SetText("")
+				rect.FillColor = color.White
+				cont.Refresh()
 				return
 			}
 			f := b.flights[id.Row]
+			// row background based on on-ground
+			if f.OnGround {
+				rect.FillColor = color.White
+			} else {
+				rect.FillColor = color.RGBA{R: 173, G: 216, B: 230, A: 255} // light blue
+			}
 			switch id.Col {
 			case 0:
 				lbl.SetText(f.Callsign)
@@ -52,18 +69,17 @@ func NewBoard(w fyne.Window) *Board {
 					lbl.SetText("n/a")
 				}
 			case 4:
-				if f.VerticalRate != nil {
-					lbl.SetText(fmt.Sprintf("%.0f", *f.VerticalRate))
+				if f.VerticalRate == nil {
+					lbl.SetText("")
+				} else if *f.VerticalRate > 0 {
+					lbl.SetText("↑")
+				} else if *f.VerticalRate < 0 {
+					lbl.SetText("↓")
 				} else {
-					lbl.SetText("n/a")
-				}
-			case 5:
-				if f.OnGround {
-					lbl.SetText("Yes")
-				} else {
-					lbl.SetText("No")
+					lbl.SetText("→")
 				}
 			}
+			cont.Refresh()
 		},
 	)
 	t.OnSelected = func(id widget.TableCellID) {
@@ -75,7 +91,7 @@ func NewBoard(w fyne.Window) *Board {
 	t.CreateHeader = func() fyne.CanvasObject { return widget.NewLabel("") }
 	t.UpdateHeader = func(id widget.TableCellID, o fyne.CanvasObject) {
 		lbl := o.(*widget.Label)
-		headers := []string{"Callsign", "Altitude", "Speed", "Heading", "VertRate", "OnGround"}
+		headers := []string{"Callsign", "Altitude (meters)", "Speed", "Heading (degrees)", "Vertical Rate"}
 		if id.Col >= 0 && id.Col < len(headers) {
 			lbl.SetText(headers[id.Col])
 		}
@@ -88,7 +104,6 @@ func NewBoard(w fyne.Window) *Board {
 	b.Table.SetColumnWidth(2, 80)  // speed
 	b.Table.SetColumnWidth(3, 80)  // heading
 	b.Table.SetColumnWidth(4, 90)  // vertical rate
-	b.Table.SetColumnWidth(5, 90)  // on ground
 	return b
 }
 

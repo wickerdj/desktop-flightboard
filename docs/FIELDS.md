@@ -32,11 +32,10 @@ Source: OpenSky Network state vectors (REST `/states/all`, `/states/own`).
 
 ## Board columns (v1)
 - **Callsign**: field 1, trimmed.
-- **Altitude**: field 7 (baro_altitude), meters.
+- **Altitude (meters)**: field 7 (baro_altitude), meters.
 - **Speed**: field 9 (velocity), m/s.
-- **Heading**: field 10 (true_track), degrees.
-- **Vertical rate**: field 11 (vertical_rate), m/s.
-- **On ground**: field 8 (on_ground), Yes/No.
+- **Heading (degrees)**: field 10 (true_track), degrees.
+- **Vertical Rate**: field 11 (vertical_rate) shown as ↑ (positive), ↓ (negative), → (zero), blank (null).
 
 ## Detail view fields
 ICAO24 (0), callsign (1), origin country (2), last position time (3), longitude (5), latitude (6), baro altitude (7), on-ground (8), velocity (9), true track (10), vertical rate (11), squawk (14), category (17), last contact (4).
