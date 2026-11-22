@@ -3,11 +3,11 @@ set -e
 
 # Ensure docs are updated when code changes.
 staged=$(git diff --cached --name-only)
-code_changed=$(echo "$staged" | grep -E '\.(go|md)$' | grep -v 'PLAN.md\|TASKS.md\|AGENTS.md' || true)
-docs_changed=$(echo "$staged" | grep -E 'PLAN.md|TASKS.md' || true)
+code_changed=$(echo "$staged" | grep -E '\.(go|md)$' | grep -v 'PLAN.md\|AGENTS.md' || true)
+docs_changed=$(echo "$staged" | grep -E 'PLAN.md' || true)
 
 if [ -n "$code_changed" ] && [ -z "$docs_changed" ]; then
-  echo "ERROR: Code changed but PLAN.md/TASKS.md not updated. Update checkboxes before committing."
+  echo "ERROR: Code changed but PLAN.md not updated. Update checkboxes before committing."
   exit 1
 fi
 

@@ -75,3 +75,15 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 ### Phase 10 — Platform options research
 - [x] Research cross-platform UI options
 - [x] Create docs/PLATFORM-OPTIONS.md
+
+### Phase 11 — Replace Fyne with mygo (v1.1, native UI path)
+Goal: swap the UI layer from Fyne to mygo's pure-Go native UI (`github.com/egoist/mygo` + `ui` package), keeping all domain/providers/cache/poller/config/logging logic. Remove Fyne and cgo. Cross-compile to macOS/Linux/Windows from Linux.
+
+- [ ] 11.1 Spike: add mygo dependency; build minimal native-UI window; verify `go build`/`go test` and cross-compile (`CGO_ENABLED=0 GOOS=darwin`).
+- [ ] 11.2 ADR: document UI framework switch (mygo native UI) and testing approach.
+- [ ] 11.3 Refactor `internal/ui` into view-models/presenters (pure Go, Fyne-free) + unit tests; keep rendering thin.
+- [ ] 11.4 Implement mygo views: board table, footer (status/count/countdown/buttons), detail dialog, settings dialog, status bar.
+- [ ] 11.5 Wire `cmd/desktop-flightboard/main.go` to mygo lifecycle (`App.WhenReady`, `NewWindow`, `App.Run`); preserve config/poller/cache/logging wiring.
+- [ ] 11.6 Update build scripts/docs for mygo (no cgo, no fyne CLI); remove Fyne from go.mod.
+- [ ] 11.7 Migrate/remove Fyne-specific tests; add presenter tests; `go test ./...` green.
+- [ ] 11.8 Manual smoke test on Linux; cross-compile verification for darwin/windows.
