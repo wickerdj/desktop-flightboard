@@ -23,11 +23,30 @@ Run the Desktop-Flightboard app on macOS and Linux without owning a Mac.
 ## Option D — Tauri (Rust + webview)
 - Smallest bundles; needs Rust + macOS runner for builds. Not Go-native.
 
-## Option E — Container (Linux app, accessible from Mac)
-- Run a Linux container on any host (including Mac via Docker Desktop).
-- If the app is a web server/UI, expose the port and access from the Mac browser.
-- For a native desktop GUI in a container on Mac, need X11 forwarding to XQuartz (heavier).
-- Useful for Linux dev and for serving a web-based UI to Mac users.
+## Option E — Container serving a web UI
+- Build the app as a Go web server (HTTP + HTML/JS frontend) and run it in a Linux container.
+- The container runs on Mac (Docker Desktop) or Linux; users access via browser.
+- No native desktop window; works on any OS with a browser.
+- Pros: simplest cross-platform delivery, no install, auto-updates server-side.
+- Cons: requires network, not a native app feel, offline use limited.
+
+## Option F — Pure web app (Go backend, browser frontend)
+- Go HTTP server serves HTML/JS; runs anywhere Go runs.
+- Can be containerized or run as a service.
+- Pros: maximum reach, no per-OS builds.
+- Cons: no native OS integration (menus, notifications) unless using PWA.
+
+## Option G — Container with native GUI (X11)
+- Run a Linux desktop app in a container with X11 forwarding to host display (XQuartz on Mac).
+- Heavy, poor UX, not recommended.
+
+## Option H — macOS VM on Linux (UTM/QEMU)
+- Run full macOS VM to build/test. Heavy; requires license/hardware.
+
+## Option I — Darling / Reef (run macOS binaries on Linux)
+- Darling: CLI works, GUI experimental.
+- Cutefish Reef: GUI Mac apps on Cutefish only, proprietary.
+- Not viable for development/testing today.
 
 ## Option F — macOS VM on Linux (UTM/QEMU)
 - Run a full macOS VM to build/test. Heavy; requires macOS license/hardware (Apple Silicon host).

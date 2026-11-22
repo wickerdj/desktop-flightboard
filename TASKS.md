@@ -109,3 +109,4 @@ Checklist style. Each task: write failing test → implement → refactor → ru
 - [x] Create docs/PLATFORM-OPTIONS.md
 - [x] Update recommendation per user constraints (no Mac, no GitHub, Go only)
 - [x] Clarify container option for Mac access
+- [x] Expand platform options (web/container, Gio, mygo, etc.)
