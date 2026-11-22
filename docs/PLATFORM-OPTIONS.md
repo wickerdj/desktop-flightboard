@@ -23,9 +23,11 @@ Run the Desktop-Flightboard app on macOS and Linux without owning a Mac.
 ## Option D — Tauri (Rust + webview)
 - Smallest bundles; needs Rust + macOS runner for builds. Not Go-native.
 
-## Option E — Container with X11 (Linux only)
-- Run Linux app in Docker with X11 forwarding to host display.
-- Does not produce macOS app; useful for Linux dev only.
+## Option E — Container (Linux app, accessible from Mac)
+- Run a Linux container on any host (including Mac via Docker Desktop).
+- If the app is a web server/UI, expose the port and access from the Mac browser.
+- For a native desktop GUI in a container on Mac, need X11 forwarding to XQuartz (heavier).
+- Useful for Linux dev and for serving a web-based UI to Mac users.
 
 ## Option F — macOS VM on Linux (UTM/QEMU)
 - Run a full macOS VM to build/test. Heavy; requires macOS license/hardware (Apple Silicon host).
