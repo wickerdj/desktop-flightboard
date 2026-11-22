@@ -93,9 +93,34 @@ fyne package -os linux   # produces .tar.xz
 ```bash
 # Windows
 fyne package -os windows
-# macOS
+# macOS (Intel)
+fyne package -os darwin -arch amd64
+# macOS (Apple Silicon)
+fyne package -os darwin -arch arm64
+```
+
+### Linux (AMD64/Intel)
+```bash
+# Native build
+go build -o desktop-flightboard-linux-amd64 ./cmd/desktop-flightboard
+# Fyne package
+fyne package -os linux -arch amd64
+```
+
+### macOS distribution
+```bash
+# Intel
+fyne package -os darwin -arch amd64
+# Apple Silicon
+fyne package -os darwin -arch arm64
+# Universal (if supported by toolchain)
 fyne package -os darwin
 ```
+
+### Notes
+- Linux builds require the system deps in docs/FYNE-SETUP.md.
+- macOS builds require Xcode command line tools.
+- Set `GOOS`/`GOARCH` for `go build` cross-compilation when not using fyne.
 
 ### Distribution
 - Ship the `.tar.xz` (Linux) / installer (Windows) / `.app` (macOS).
