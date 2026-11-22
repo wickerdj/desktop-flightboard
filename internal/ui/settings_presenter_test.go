@@ -19,3 +19,17 @@ func TestParseSettings(t *testing.T) {
 		t.Fatalf("log level: %s", got.LogLevel)
 	}
 }
+
+func TestParseSettingsInvalidKeepsBase(t *testing.T) {
+	base := config.Settings{CenterLat: 1, CenterLon: 2, RadiusMiles: 3, RefreshButtonVisible: true, LogLevel: "info"}
+	got := parseSettings(base, "bad", "bad", "bad", false, "")
+	if got.CenterLat != 1 || got.CenterLon != 2 || got.RadiusMiles != 3 {
+		t.Fatalf("invalid input should keep base: %+v", got)
+	}
+	if got.RefreshButtonVisible {
+		t.Fatal("refresh visible should be false")
+	}
+	if got.LogLevel != "info" {
+		t.Fatalf("empty log level should keep base: %s", got.LogLevel)
+	}
+}

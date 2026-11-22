@@ -9,18 +9,32 @@ import (
 
 func TestFormatDetail(t *testing.T) {
 	v := 12.5
+	vr := 3.0
 	f := domain.Flight{
-		ICAO24:       "abc123",
-		Callsign:     "UAL1",
+		ICAO24:        "abc123",
+		Callsign:      "UAL1",
 		OriginCountry: "United States",
-		BaroAltitude: &v,
-		Category:     0,
+		BaroAltitude:  &v,
+		Velocity:      &v,
+		TrueTrack:     &v,
+		VerticalRate:  &vr,
+		Category:      0,
+		OnGround:      true,
 	}
 	msg := formatDetail(f)
-	if !strings.Contains(msg, "Altitude (meters): 12.5") {
-		t.Fatalf("missing altitude label: %s", msg)
-	}
-	if !strings.Contains(msg, "Category: No information") {
-		t.Fatalf("missing category translation: %s", msg)
+	for _, want := range []string{
+		"ICAO24: abc123",
+		"Callsign: UAL1",
+		"Country: United States",
+		"Altitude (meters): 12.5",
+		"Speed (m/s): 12.5",
+		"Heading (degrees): 12.5",
+		"Vertical rate (m/s): 3.0",
+		"Category: No information",
+		"On ground: true",
+	} {
+		if !strings.Contains(msg, want) {
+			t.Fatalf("missing %q in: %s", want, msg)
+		}
 	}
 }
