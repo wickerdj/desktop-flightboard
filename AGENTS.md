@@ -38,6 +38,16 @@ Base URL: `https://opensky-network.org/api`. Docs: https://openskynetwork.github
 - Work and commit on that branch; open a PR for review when the task is done.
 - TDD: failing test first, then code, then refactor; run `go test ./...` after each change.
 
+## Definition of Done (mandatory — check every item before committing)
+1. Code change implemented.
+2. A unit test covers the change (new or updated), and `go test ./...` passes.
+3. PLAN.md checkbox updated for the item.
+4. TASKS.md checkbox updated for the item.
+5. If a new phase/feature, entries added to BOTH files BEFORE implementation.
+6. Commit message references the phase/task.
+
+If any item is missing, the work is NOT done. Do not claim completion.
+
 ## Documentation discipline (mandatory)
 - PLAN.md and TASKS.md are part of "done". Update checkboxes in BOTH files whenever a task or phase item is completed, in the same commit as the code change.
 - Never claim a task is complete unless the corresponding checkbox is checked in both files.
