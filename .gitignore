@@ -36,3 +36,5 @@ go.work.sum
 # Secrets
 .env
 *.secret
+# Build outputs
+ desktop-flightboard-*
