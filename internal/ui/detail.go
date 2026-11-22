@@ -13,8 +13,8 @@ import (
 // ShowDetail displays flight details in a dialog.
 func ShowDetail(parent fyne.Window, f domain.Flight) {
 	msg := fmt.Sprintf(
-		"ICAO24: %s\nCallsign: %s\nCountry: %s\nAltitude: %v\nSpeed: %v\nHeading: %v\nCategory: %d\nOn ground: %v",
-		f.ICAO24, f.Callsign, f.OriginCountry, ptrStr(f.BaroAltitude), ptrStr(f.Velocity), ptrStr(f.TrueTrack), f.Category, f.OnGround,
+		"ICAO24: %s\nCallsign: %s\nCountry: %s\nAltitude (meters): %v\nSpeed (m/s): %v\nHeading (degrees): %v\nVertical rate (m/s): %v\nCategory: %s\nOn ground: %v",
+		f.ICAO24, f.Callsign, f.OriginCountry, ptrStr(f.BaroAltitude), ptrStr(f.Velocity), ptrStr(f.TrueTrack), ptrStr(f.VerticalRate), categoryName(f.Category), f.OnGround,
 	)
 	d := dialog.NewCustom("Flight Details", "Close", widget.NewLabel(msg), parent)
 	d.Show()
