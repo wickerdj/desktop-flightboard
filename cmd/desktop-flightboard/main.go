@@ -197,10 +197,10 @@ func main() {
 				_ = el
 			}).Grow(1)
 
-			ui.Row(c).Gap(8).Justify(ui.SpaceBetween).Children(func() {
-				ui.Text(c, status)
+			ui.Row(c).Gap(8).Justify(ui.SpaceBetween).Padding(0, 0, 5, 0).Children(func() {
+				ui.Text(c, status).Padding(0, 0, 0, 5)
 				ui.Text(c, countdown)
-				ui.Row(c).Gap(8).Children(func() {
+				ui.Row(c).Gap(8).Padding(0, 5, 0, 0).Children(func() {
 					if ui.PrimaryButton(c, "Refresh").Clicked() {
 						go refreshFn()
 					}
