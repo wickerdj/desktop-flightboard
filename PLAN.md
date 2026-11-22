@@ -59,6 +59,7 @@ Strict TDD: every change starts with a failing test, then minimal code to pass, 
 ### Phase 9 — UI sizing, Fyne docs, remote dev
 - [x] Fix table row height and column widths
 - [x] Add column headers to table
+- [x] Update board columns (Callsign, Altitude, Speed, Heading, Vertical rate, On ground)
 - [x] Set header row height 30, data rows 24
 - [x] Add docs/FYNE.md (Fyne reference)
 - [x] Add docs/UI-SPEC.md (UI specification)

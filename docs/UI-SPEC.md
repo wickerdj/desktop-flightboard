@@ -9,7 +9,8 @@
 2. Altitude (90px)
 3. Speed (80px)
 4. Heading (80px)
-5. Category (100px)
+5. Vertical rate (90px)
+6. On ground (90px)
 - Row height: 24px.
 
 ## Detail view

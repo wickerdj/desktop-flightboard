@@ -21,7 +21,7 @@ type Board struct {
 func NewBoard(w fyne.Window) *Board {
 	b := &Board{Window: w}
 	t := widget.NewTable(
-		func() (int, int) { return len(b.flights), 5 },
+		func() (int, int) { return len(b.flights), 6 },
 		func() fyne.CanvasObject { return widget.NewLabel("") },
 		func(id widget.TableCellID, o fyne.CanvasObject) {
 			lbl := o.(*widget.Label)
@@ -52,7 +52,17 @@ func NewBoard(w fyne.Window) *Board {
 					lbl.SetText("n/a")
 				}
 			case 4:
-				lbl.SetText(categoryName(f.Category))
+				if f.VerticalRate != nil {
+					lbl.SetText(fmt.Sprintf("%.0f", *f.VerticalRate))
+				} else {
+					lbl.SetText("n/a")
+				}
+			case 5:
+				if f.OnGround {
+					lbl.SetText("Yes")
+				} else {
+					lbl.SetText("No")
+				}
 			}
 		},
 	)
@@ -65,7 +75,7 @@ func NewBoard(w fyne.Window) *Board {
 	t.CreateHeader = func() fyne.CanvasObject { return widget.NewLabel("") }
 	t.UpdateHeader = func(id widget.TableCellID, o fyne.CanvasObject) {
 		lbl := o.(*widget.Label)
-		headers := []string{"Callsign", "Altitude", "Speed", "Heading", "Category"}
+		headers := []string{"Callsign", "Altitude", "Speed", "Heading", "VertRate", "OnGround"}
 		if id.Col >= 0 && id.Col < len(headers) {
 			lbl.SetText(headers[id.Col])
 		}
@@ -77,7 +87,8 @@ func NewBoard(w fyne.Window) *Board {
 	b.Table.SetColumnWidth(1, 90)  // altitude
 	b.Table.SetColumnWidth(2, 80)  // speed
 	b.Table.SetColumnWidth(3, 80)  // heading
-	b.Table.SetColumnWidth(4, 100) // category
+	b.Table.SetColumnWidth(4, 90)  // vertical rate
+	b.Table.SetColumnWidth(5, 90)  // on ground
 	return b
 }
 
@@ -93,15 +104,4 @@ func (b *Board) SetFlights(flights []domain.Flight) {
 // Container returns the board's root container.
 func (b *Board) Container() fyne.CanvasObject {
 	return container.NewBorder(nil, nil, nil, nil, b.Table)
-}
-
-func categoryName(c int) string {
-	names := map[int]string{
-		2: "Light", 3: "Small", 4: "Large", 5: "HighVortex", 6: "Heavy",
-		7: "HighPerf", 8: "Rotorcraft", 9: "Glider", 14: "UAV",
-	}
-	if n, ok := names[c]; ok {
-		return n
-	}
-	return "Unknown"
 }
