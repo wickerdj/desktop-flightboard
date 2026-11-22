@@ -157,6 +157,10 @@ jobs:
 - Sign binaries (cosign/gpg) and publish artifacts.
 - Run tests and vet as gates before release.
 
+### Local/CI script
+- `scripts/build.sh [os] [arch]` runs vet, test, build, and fyne package.
+- Use in any CI system (GitLab, Jenkins, etc.) by invoking the script.
+
 ### Distribution
 - Ship the `.tar.xz` (Linux) / installer (Windows) / `.app` (macOS).
 - Code signing per platform (not yet configured).
