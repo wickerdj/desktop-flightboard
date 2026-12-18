@@ -4,14 +4,21 @@
 *.dll
 *.so
 *.dylib
-desktop-flightboard
+*.syso
+
+# App binary, anchored to repo root (scripts/build.sh output).
+# Without the leading slash this would also match the
+# cmd/desktop-flightboard/ source directory and hide new files in it.
+/desktop-flightboard
+/desktop-flightboard-*
 
 # Test binary, built with `go test -c`
 *.test
 
-# Output of the go coverage tool
+# Output of the go coverage / profiling tools
 *.out
 coverage.*
+*.prof
 
 # Dependency directories
 vendor/
@@ -20,21 +27,33 @@ vendor/
 go.work
 go.work.sum
 
-# Build / package artifacts
+# VS Code Go debugger and logs
+__debug_bin*
+*.log
+
+# Build / package artifacts (go build, fyne package)
+*.tar.xz
+*.tar.gz
+*.tgz
+*.dmg
+*.app/
 /build
 /dist
-*.tar.xz
 
-# IDE
+# IDE / editors
 .idea/
 .vscode/
 *.swp
+*.swo
+*~
 
 # OS
 .DS_Store
+Thumbs.db
+Desktop.ini
 
-# Secrets
+# Secrets (credentials are env-only, see AGENTS.md)
 .env
+.env.*
+!.env.example
 *.secret
-# Build outputs
-desktop-flightboard-*
