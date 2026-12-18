@@ -38,13 +38,13 @@ Fyne is a desktop toolkit: launching the app opens a window on this machine's di
 Options to see the UI:
 - X11 forwarding: add to your SSH config:
   ```
-  Host walk-about
+  Host <host-machine>
     HostName <this-machine-ip>
     User <user>
     ForwardX11 yes
     ForwardX11Trusted yes
   ```
-  Then connect with `ssh -X walk-about` (or via VS Code Remote-SSH) and run the app; windows forward to your local X server. Both sides need X11 and `xauth` (present here). The server already has `X11Forwarding yes`.
+  Then connect with `ssh -X <host-machine>` (or via VS Code Remote-SSH) and run the app; windows forward to your local X server. Both sides need X11 and `xauth` (present here). The server already has `X11Forwarding yes`.
 - VNC: run a VNC server on this machine and connect with a VNC client.
 - Headless smoke test only: `xvfb-run -a ./desktop-flightboard` (no visible window, but exercises the app).
 
