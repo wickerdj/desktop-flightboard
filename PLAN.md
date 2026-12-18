@@ -88,3 +88,7 @@ Goal: swap the UI layer from Fyne to mygo's pure-Go native UI (`github.com/egois
 - [x] 11.6 Update build scripts/docs for mygo (no cgo, no fyne CLI); remove Fyne from go.mod.
 - [x] 11.7 Migrate/remove Fyne-specific tests; add presenter tests; settings + detail dialogs in mygo; footer layout + row colors (full row); window invalidation for live updates; footer margins; refresh status helpers tested; vertical rate arrow bold/centered (helper tested); `go test ./...` green. (tests strengthened)
 - [ ] 11.8 Manual smoke test on Linux; cross-compile verification for darwin/windows.
+
+### Phase 12 — Publication
+- [x] Add README.md (overview, features, build/run, OpenSky credentials, configuration, project layout)
+- [x] Use correct GitHub clone URL (wickerdj) in README quick start
